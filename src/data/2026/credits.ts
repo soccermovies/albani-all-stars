@@ -17,7 +17,7 @@ type ComingSoon = {
 
 export const endCredits = {
   acknowledgments: {
-    message: "Gracias por acompañarme y apoyarme durante todo el año. Mi 2026 habría sido muy distinto sin ustedes.",
+    message: "Gracias por acompañarme y apoyarme durante todo el año. Mi 2026 no habría sido nada sin ustedes. Los quiero.",
     dedication: "Me alegra que sigan aquí.",
     friends: [
       { name: "Leila", file: "leila.png" },

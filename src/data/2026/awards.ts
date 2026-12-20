@@ -62,7 +62,7 @@ export const awards: Award[] = [
     category: "Personaje del año",
     winner: "Zosia (Pluribus)",
     nominees: ["Lal (Lallalin)", "Elise (The Body)"],
-    reason: "Me hizo gracia pensar en Zosia como la novia de ChatGPT.",
+    reason: "Zosia fue el personaje que más me llamó la atención por su cercanía, su misterio y la forma en que acompaña a Carol.",
     image: {
       file: "zosia.webp",
       alt: "Karolina Wydra como Zosia en Pluribus.",
@@ -74,6 +74,7 @@ export const awards: Award[] = [
     category: "Canción del año",
     winner: "Drop Dead",
     nominees: ["Maggots for Brains", "Loser"],
+    reason: "Esta canción se volvió imposible de separar de una serie que estaba viendo y terminó acompañándome durante gran parte del año.",
     image: {
       file: "drop-dead.webp",
       alt: "Edición en vinilo rosa del sencillo drop dead.",
@@ -98,6 +99,7 @@ export const awards: Award[] = [
     category: "Álbum del año",
     winner: "you seem pretty sad for a girl",
     nominees: ["Wicked: Por siempre", "evermore"],
+    reason: "Es el álbum que más disfruté escuchar y el que mejor representó la mezcla de sentimientos de este año.",
     image: {
       file: "you-seem-pretty-sad.webp",
       alt: "Olivia Rodrigo boca abajo en un columpio en la portada del álbum.",
@@ -112,11 +114,11 @@ export const awards: Award[] = [
     art: { kind: "quote" },
   },
   {
-    category: "Personaje favorito de Wicked",
+    category: "Personaje favorito de películas",
     label: "Wicked",
     favorite: "Elphaba",
     stamp: "Favorito",
-    reason: "Hasta le puse su nombre a la agente de IA que me ayuda a analizar datos.",
+    reason: "Elphaba fue mi personaje favorito por su fuerza, su transformación y la valentía con la que enfrenta las consecuencias de sus decisiones.",
     art: { kind: "wicked" },
   },
   {

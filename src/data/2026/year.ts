@@ -35,7 +35,8 @@ export const championsImage = champions;
 export const footballMemory = {
   title: "La Vinotinto femenina",
   subtitle: "Rumbo al Mundial",
-  description: "Uno de mis momentos favoritos de 2026 fue seguir a Venezuela en su camino al Mundial Femenino de Brasil 2027.",
+  description:
+    "Uno de los momentos que más disfruté en 2026 fue seguir a la Vinotinto femenina en su camino hacia el Mundial de Brasil 2027.",
 };
 
 export const yearMoments: YearMoment[] = [
@@ -50,9 +51,9 @@ export const yearMoments: YearMoment[] = [
       code: ['proyecto = "Gimnasios"', 'aprobado && celebrar()'],
       stamp: "Aprobado",
     },
-    title: "Aprobaron mi proyecto de graduación",
+    title: "Mi proyecto de graduación fue aprobado",
     description:
-      "Me esforcé mucho en el proyecto de Gimnasios. Cuando lo aprobaron, lo celebré como un gol en el último minuto de un partido difícil.",
+      "El proyecto de Gimnasios representó el cierre de una etapa exigente. Recibir la aprobación fue una recompensa a todo el esfuerzo y una alegría que celebré como el gol final de un partido difícil.",
   },
   {
     date: "2026-06",
@@ -63,9 +64,9 @@ export const yearMoments: YearMoment[] = [
       alt: "Alexia Putellas presenta su camiseta verde menta del London City Lionesses, con su nombre y el número 11.",
       stamp: "Nuevo fichaje",
     },
-    title: "Mi primer trabajo como analista de datos",
+    title: "Comencé mi primer trabajo como analista de datos",
     description:
-      "Conseguí mi primer trabajo como analista de datos. Fue mi oportunidad de aplicar lo aprendido y seguir creciendo en el área.",
+      "Empecé a trabajar como analista de datos y tuve la oportunidad de aplicar lo aprendido, asumir nuevos retos y seguir desarrollándome profesionalmente.",
   },
   {
     date: "2026-07",
@@ -78,6 +79,6 @@ export const yearMoments: YearMoment[] = [
     },
     title: "Recibí mi título de ingeniera en informática",
     description:
-      "Recibir el título fue la culminación de varios años de estudio y esfuerzo.",
+      "Recibir el título fue la culminación de varios años de estudio, disciplina y perseverancia.",
   },
 ];

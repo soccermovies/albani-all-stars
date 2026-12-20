@@ -38,9 +38,9 @@ export const impactStories: ImpactStory[] = [
     navLabel: "La granja",
     title: "Una visita distinta",
     experience:
-      "Visité por primera vez una granja de cerdos y ganado. Allí pude ver de cerca cómo funciona la producción en una granja.",
+      "Visité por primera vez una granja de producción porcina y de ganado. Conocer de cerca sus procesos me permitió descubrir cómo se desarrolla el trabajo cotidiano de ese sector.",
     takeaway:
-      "La visita me mostró cuánto puedo aprender al salir de mi área y conocer otras formas de trabajar.",
+      "Esta experiencia amplió mi perspectiva y me recordó que también puedo aprender fuera de la ingeniería informática.",
     collage: {
       background: {
         file: "farm.webp",
@@ -65,9 +65,9 @@ export const impactStories: ImpactStory[] = [
     navLabel: "Primer empleo",
     title: "Mi primer empleo en tecnología",
     experience:
-      "Empecé a trabajar antes de lo que esperaba. Mi primer puesto fue como analista de datos y también pasé un tiempo haciendo pruebas de software.",
+      "Comencé a trabajar antes de lo esperado. Mi primer empleo fue como analista de datos y, durante un periodo breve, también asumí tareas de aseguramiento de calidad.",
     takeaway:
-      "Aunque fue breve, esa experiencia me permitió conocer otra área de la tecnología.",
+      "Aunque fue una experiencia breve, me permitió conocer de primera mano otra dimensión del trabajo tecnológico.",
     collage: {
       background: {
         file: "office.webp",
@@ -92,9 +92,9 @@ export const impactStories: ImpactStory[] = [
     navLabel: "Proyectos",
     title: "Proyectos personales",
     experience:
-      "Creé asistentes de inteligencia artificial para mis tareas, aprendí a preparar y cargar datos, y desarrollé una pequeña API con FastAPI.",
+      "Desarrollé asistentes de inteligencia artificial para apoyarme en distintas tareas, aprendí procesos de extracción y carga de datos y construí una API sencilla con FastAPI.",
     takeaway:
-      "También apliqué lo aprendido al cine. Empecé a combinar mi registro de Letterboxd con datos de otra fuente para entender mejor qué vi durante el año.",
+      "También llevé esos conocimientos al cine: combiné mi registro de Letterboxd con datos externos para analizar y organizar las películas que vi durante el año.",
     collage: {
       background: {
         file: "computer.webp",
@@ -120,7 +120,7 @@ export const impactStories: ImpactStory[] = [
     navLabel: "Amistades",
     title: "Mis amistades",
     experience:
-      "Conocí a Belén por internet y se convirtió en una de mis mejores amigas. También pude contar con el apoyo de otras personas durante el año.",
+      "Conocí en persona a Belén y Victoria, además de compartir el año con Andrea, Leila y muchas otras personas cuyo apoyo fue fundamental.",
     dedication: {
       text: "Por haberte conocido, cambié para bien",
       song: "For Good",

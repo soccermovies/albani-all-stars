@@ -1,0 +1,412 @@
+.edition-2025 {
+	--oxblood: #291719;
+	--espresso: #493128;
+	--champagne: #d8c6a5;
+	--brass: #a17b50;
+	--dusty-rose: #8c7772;
+	--ink: #1d1715;
+	--serif: "Bodoni Moda", "Didot", "Bodoni 72", "Times New Roman", serif;
+	--body: "DM Sans", Inter, system-ui, sans-serif;
+	--mono: "IBM Plex Mono", "Courier New", monospace;
+	box-sizing: border-box;
+	min-height: 100svh;
+	overflow: hidden;
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	padding: clamp(1.25rem, 3vw, 3rem);
+	background:
+		radial-gradient(circle at 72% 25%, #d8c6a51a 0 1px, transparent 1.5px) 0 0 / 5px 5px,
+		linear-gradient(135deg, var(--espresso), var(--oxblood) 70%);
+	color: var(--champagne);
+	font-family: var(--body);
+}
+
+.edition-2025::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	opacity: .18;
+	background:
+		repeating-radial-gradient(circle at 18% 82%, transparent 0 3px, #fff 4px 4.2px, transparent 4.5px 7px);
+	mix-blend-mode: soft-light;
+}
+
+.edition-2025 :focus-visible {
+	outline: 2px solid var(--champagne);
+	outline-offset: 5px;
+}
+
+.season-header,
+.season-footer {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-top: 1px solid #d8c6a566;
+	border-bottom: 1px solid #d8c6a566;
+	font: 700 clamp(.68rem, .8vw, .78rem)/1 var(--mono);
+	letter-spacing: .11em;
+	text-transform: uppercase;
+}
+
+.season-header {
+	padding-block: .9rem;
+}
+
+.season-brand,
+.season-index {
+	color: inherit;
+	text-decoration: none;
+}
+
+.season-brand {
+	font-family: var(--serif);
+	font-size: clamp(.9rem, 1.2vw, 1.15rem);
+	letter-spacing: -.01em;
+	text-transform: none;
+}
+
+.season-index {
+	display: flex;
+	gap: 1.25rem;
+}
+
+.season-index span:last-child {
+	color: var(--brass);
+}
+
+.season-cover {
+	position: relative;
+	z-index: 2;
+	display: grid;
+	grid-template-columns: minmax(16rem, .82fr) minmax(20rem, 1.18fr);
+	align-items: center;
+	gap: clamp(2rem, 6vw, 8rem);
+	width: min(88rem, 100%);
+	margin-inline: auto;
+	padding-block: clamp(2rem, 5vh, 5rem);
+}
+
+.cover-art {
+	position: relative;
+	justify-self: end;
+	width: min(32vw, 28rem);
+	aspect-ratio: 4 / 5;
+	filter: drop-shadow(0 2rem 2.5rem #10080966);
+}
+
+.document-frame {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background:
+		linear-gradient(150deg, transparent 35%, #d8c6a52b 35.5%, transparent 36.5%),
+		radial-gradient(ellipse at 72% 34%, #d8c6a52b 0 2%, transparent 2.5%),
+		linear-gradient(155deg, #100b0d 0 32%, #493128 32.5% 58%, #291719 58.5%);
+	border: 1px solid #d8c6a566;
+	transform: rotate(-2deg);
+}
+
+.document-frame::before,
+.document-frame::after {
+	content: "";
+	position: absolute;
+	width: 12%;
+	height: 12%;
+	border-color: #d8c6a5b3;
+	border-style: solid;
+}
+
+.document-frame::before {
+	left: 5%;
+	top: 5%;
+	border-width: 1px 0 0 1px;
+}
+
+.document-frame::after {
+	right: 5%;
+	bottom: 5%;
+	border-width: 0 1px 1px 0;
+}
+
+.frame-light {
+	position: absolute;
+	right: -15%;
+	top: 12%;
+	width: 58%;
+	aspect-ratio: 1.6;
+	border-radius: 50%;
+	background: radial-gradient(ellipse, #d8c6a5a8 0 4%, #d8c6a526 30%, transparent 70%);
+	filter: blur(3px);
+	transform: rotate(-18deg);
+}
+
+.frame-rec,
+.frame-time,
+.frame-code {
+	position: absolute;
+	z-index: 3;
+	font: 700 clamp(.5rem, .72vw, .68rem)/1 var(--mono);
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+.frame-rec {
+	left: 7%;
+	top: 7%;
+}
+
+.frame-rec i {
+	display: inline-block;
+	width: .55em;
+	aspect-ratio: 1;
+	margin-right: .35em;
+	border-radius: 50%;
+	background: #c77d79;
+	box-shadow: 0 0 12px #c77d7980;
+}
+
+.frame-time {
+	right: 7%;
+	top: 7%;
+}
+
+.frame-code {
+	left: 7%;
+	bottom: 6%;
+	padding-top: .5rem;
+	border-top: 1px solid #d8c6a566;
+}
+
+.memory-mark {
+	position: absolute;
+	left: -9%;
+	bottom: 8%;
+	z-index: 4;
+	display: grid;
+	gap: .15rem;
+	width: 48%;
+	padding: .85rem 1rem;
+	background: var(--dusty-rose);
+	color: var(--oxblood);
+	box-shadow: 0 .75rem 2rem #10080955;
+	font: 700 clamp(.55rem, .72vw, .7rem)/1 var(--mono);
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	transform: rotate(5deg);
+}
+
+.memory-mark span {
+	padding-bottom: .45rem;
+	border-bottom: 1px solid #29171966;
+}
+
+.memory-mark strong {
+	font: 900 clamp(2.2rem, 4vw, 4.5rem)/.8 var(--serif);
+	letter-spacing: -.08em;
+}
+
+.cover-copy {
+	max-width: 48rem;
+}
+
+.season-number {
+	margin: 0 0 clamp(1rem, 2.5vh, 2rem);
+	font: 700 clamp(.68rem, .85vw, .82rem)/1 var(--mono);
+	letter-spacing: .12em;
+	text-transform: uppercase;
+}
+
+.season-number span {
+	display: inline-grid;
+	place-items: center;
+	margin-left: .5rem;
+	padding: .55rem .7rem;
+	border: 1px solid var(--brass);
+	color: var(--brass);
+}
+
+.cover-copy h1 {
+	margin: 0;
+	font-family: var(--serif);
+	font-weight: 400;
+	letter-spacing: -.065em;
+	line-height: .78;
+}
+
+.cover-copy h1 span {
+	display: block;
+	font-size: clamp(5.5rem, 11vw, 11.5rem);
+	text-transform: uppercase;
+}
+
+.cover-copy h1 em {
+	display: block;
+	margin: .18em 0 0 -.08em;
+	color: var(--dusty-rose);
+	font-size: clamp(3.7rem, 7.6vw, 8.2rem);
+	line-height: .9;
+}
+
+.season-tagline {
+	max-width: 34rem;
+	margin: clamp(1rem, 2.5vh, 2rem) 0 0;
+	color: #d8c6a5d9;
+	font-family: var(--serif);
+	font-size: clamp(1.05rem, 1.55vw, 1.55rem);
+	line-height: 1.45;
+	text-wrap: balance;
+}
+
+.season-album {
+	display: grid;
+	gap: .28rem;
+	margin: clamp(1.25rem, 3vh, 2.25rem) 0 0;
+	padding-top: .65rem;
+	border-top: 1px solid #d8c6a54d;
+	font: 700 clamp(.58rem, .72vw, .68rem)/1.2 var(--mono);
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+.season-album span {
+	color: var(--brass);
+}
+
+.season-album strong {
+	max-width: 31rem;
+	color: var(--champagne);
+	font-family: var(--serif);
+	font-size: clamp(.9rem, 1.35vw, 1.25rem);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.season-influences {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: clamp(.55rem, 1.4vw, 1.25rem);
+	margin: clamp(1.25rem, 3vh, 2rem) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.season-influences li {
+	display: grid;
+	align-content: start;
+	gap: .35rem;
+	min-width: 0;
+	padding-top: .55rem;
+	border-top: 1px solid #d8c6a54d;
+}
+
+.season-influences span {
+	overflow: hidden;
+	color: var(--dusty-rose);
+	font: 700 clamp(.5rem, .65vw, .62rem)/1.2 var(--mono);
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.season-influences strong {
+	font-family: var(--serif);
+	font-size: clamp(.72rem, 1vw, 1rem);
+	line-height: 1.15;
+}
+
+.season-footer {
+	padding-block: .75rem;
+	font-size: clamp(.58rem, .7vw, .68rem);
+}
+
+.season-footer p {
+	margin: 0;
+}
+
+.season-footer span {
+	width: clamp(3rem, 8vw, 8rem);
+	height: 1px;
+	background: var(--brass);
+}
+
+@media (max-width: 52rem) {
+	.edition-2025 {
+		overflow: visible;
+		padding: 1.1rem;
+	}
+
+	.season-cover {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+		align-content: center;
+		padding-block: 2.5rem;
+	}
+
+	.cover-art {
+		justify-self: center;
+		width: min(72vw, 20rem);
+	}
+
+	.cover-copy {
+		text-align: center;
+		margin-inline: auto;
+	}
+
+	.season-number {
+		margin-bottom: 1.25rem;
+	}
+
+	.cover-copy h1 span {
+		font-size: clamp(4.6rem, 23vw, 7.5rem);
+	}
+
+	.cover-copy h1 em {
+		margin-left: 0;
+		font-size: clamp(3.2rem, 14.5vw, 5.5rem);
+	}
+
+	.season-tagline {
+		margin-inline: auto;
+	}
+
+	.season-album {
+		justify-items: center;
+	}
+
+	.season-influences {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		text-align: left;
+	}
+
+	.memory-mark {
+		left: -4%;
+	}
+}
+
+@media (max-width: 36rem) {
+	.season-header {
+		align-items: flex-start;
+	}
+
+	.season-index span:first-child {
+		display: none;
+	}
+
+	.season-footer p:last-child {
+		text-align: right;
+	}
+
+	.season-footer span {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.document-frame {
+		transform: none;
+	}
+}

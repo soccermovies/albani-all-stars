@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { editions } from '../../data/editions';
+import '../../styles/2025.css';
+
+const year = 2025;
+const edition = editions[2025];
+---
+
+<Layout title={`${edition.theme} · ${edition.title}`} lang="es">
+	<main class="edition-2025" id="opening" lang="es">
+		<header class="season-header">
+			<a class="season-brand" href="/" lang="en">Albani All Stars</a>
+			<a class="season-index" href="/">
+				<span>Archivo</span>
+				<span>{year}</span>
+			</a>
+		</header>
+
+		<section class="season-cover" aria-labelledby="edition-title">
+			<div class="cover-art" aria-hidden="true">
+				<div class="document-frame">
+					<div class="frame-light"></div>
+					<span class="frame-rec"><i></i> REC</span>
+					<span class="frame-time">00:25:42:10</span>
+					<span class="frame-code">AAS · 2025</span>
+				</div>
+				<div class="memory-mark">
+					<span>Dandelion</span>
+					<strong>24</strong>
+				</div>
+			</div>
+
+			<div class="cover-copy">
+				<p class="season-number">Temporada <span>{year}</span></p>
+				<h1 id="edition-title">
+					<span>Brighter</span>
+					<em>Days Ahead</em>
+				</h1>
+				<p class="season-album">
+					<span>Inspirada en</span>
+					<strong>Eternal Sunshine Deluxe: Brighter Days Ahead</strong>
+				</p>
+				<p class="season-tagline">Brillar también es mirar atrás: recuerdos que florecen y una vida que sigue adelante.</p>
+				<ul class="season-influences" aria-label="Referencias culturales de la temporada">
+					<li>
+						<span>Ariana Grande</span>
+						<strong>Dandelion</strong>
+					</li>
+					<li>
+						<span>Canción favorita</span>
+						<strong>Past Life</strong>
+					</li>
+					<li>
+						<span>Película</span>
+						<strong>Wicked: Parte I</strong>
+					</li>
+					<li>
+						<span>TWICE</span>
+						<strong>ONE IN A MILL10N</strong>
+					</li>
+				</ul>
+			</div>
+		</section>
+
+		<footer class="season-footer">
+			<p>Memorias, sonidos y momentos</p>
+			<span aria-hidden="true"></span>
+			<p>Una historia en clave nocturna</p>
+		</footer>
+	</main>
+</Layout>

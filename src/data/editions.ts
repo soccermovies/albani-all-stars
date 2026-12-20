@@ -1,9 +1,9 @@
 export const editions = {
   2025: {
     title: "Albani All Stars 2025",
-    theme: "Noches de terciopelo",
+    theme: "Brighter Days Ahead",
     route: "/2025",
-    available: false,
+    available: true,
   },
 
   2026: {
