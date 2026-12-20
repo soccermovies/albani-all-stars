@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 620">
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+      <circle cx="4" cy="4" r="3" fill="#090a0c"/>
+    </pattern>
+    <path id="ring" vector-effect="non-scaling-stroke" stroke-width="2.2"
+      d="M0-100Q18-62 71-71Q61-18 100 0Q61 18 71 71Q18 62 0 100Q-18 62-71 71Q-61 18-100 0Q-61-18-71-71Q-18-62 0-100Z"/>
+    <g id="web" fill="none">
+      <path d="M-720 0H720M0-720V720M-530-530 530 530M-530 530 530-530" stroke-width="3"/>
+      <use href="#ring" transform="scale(.33)"/>
+      <use href="#ring" transform="scale(.74)"/>
+      <use href="#ring" transform="scale(1.3)"/>
+      <use href="#ring" transform="scale(2.03)"/>
+      <use href="#ring" transform="scale(2.96)"/>
+      <use href="#ring" transform="scale(4.1)"/>
+      <use href="#ring" transform="scale(5.46)"/>
+    </g>
+  </defs>
+  <path fill="#f03527" d="M0 0H600V620H0z"/>
+  <path fill="#d81770" d="M0 0H600L0 420ZM600 240V620H220Z"/>
+  <path fill="url(#dots)" opacity=".66" d="M0 0H600L0 260ZM600 218V620H184Z"/>
+  <path fill="#090a0c" d="M0 0H192L342 292 96 620H0ZM600 34V210L342 292Z"/>
+  <g transform="translate(342 292) rotate(18)">
+    <use href="#web" stroke="#090a0c" x="4" y="4"/>
+    <use href="#web" stroke="#f6efdc"/>
+  </g>
+</svg>

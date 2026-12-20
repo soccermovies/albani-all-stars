@@ -1,0 +1,56 @@
+---
+import { footballMemory } from '../../data/2026/year';
+---
+
+<div class="print" aria-hidden="true">
+	<svg viewBox="0 0 500 300" fill="currentColor">
+		{Array.from({ length: 8 }, (_, i) => (
+			<path transform={`rotate(${(i - 3.5) * 12} 250 320)`} d="M250 27l5 13 14 1-11 9 3 13-11-7-12 7 3-13-10-9 14-1z" />
+		))}
+	</svg>
+	<span>Venezuela</span>
+	<span class="paper-cut">{footballMemory.subtitle}</span>
+</div>
+
+<style>
+	.print {
+		isolation: isolate;
+		position: relative;
+		container-type: inline-size;
+		aspect-ratio: 5 / 3;
+		color: var(--paper);
+		transform: rotate(-3deg);
+	}
+	.print::before, .print::after {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset: 4% 0;
+		background: var(--stadium-red) var(--grain);
+		background-blend-mode: multiply;
+		mask: var(--paper-edge) center / 100% 100%;
+	}
+	.print::before {
+		background-color: var(--pitch-black);
+		transform: rotate(5deg);
+	}
+	svg { position: absolute; inset: 0; }
+	.print span:first-of-type {
+		position: absolute;
+		top: 39%;
+		width: 100%;
+		text-align: center;
+		font: 800 22cqi/.9 var(--display-font);
+		letter-spacing: -.04em;
+		text-transform: uppercase;
+		text-shadow: .08em .05em #3e0719;
+	}
+	.paper-cut {
+		--cut-color: #ffca47;
+		position: absolute;
+		right: 8%;
+		bottom: 4%;
+		font-size: 7cqi;
+		transform: rotate(7deg);
+	}
+</style>

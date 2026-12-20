@@ -1,0 +1,82 @@
+---
+import ChapterIndexButton from './ChapterIndexButton.astro';
+import ScreenQuote from '../ScreenQuote.astro';
+import { screenQuotes } from '../../data/screen-quotes';
+
+import { editions } from '../../data/editions';
+
+interface Props {
+	year: number;
+}
+
+const { year } = Astro.props;
+const brand = 'Albani All Stars';
+const { theme } = editions[2026];
+const lastSpace = theme.lastIndexOf(' ');
+---
+
+<section class="opening" id="opening" aria-labelledby="edition-title" tabindex="-1">
+	<div class="opening-slate" aria-hidden="true">
+		<span class="slate-brand">{brand}</span>
+		<span class="slate-year">{year}</span>
+	</div>
+
+	<div class="opening-cover">
+		<header class="opening-header">
+			<a class="opening-brand" href="/" lang="en">{brand}</a>
+			<div class="scene-folio">
+				<button type="button" class="opening-replay" aria-label="Repetir la apertura" title="Repetir la apertura" hidden>
+					<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1.2 7" />
+					</svg>
+				</button>
+				<span class="opening-label">Apertura</span>
+				<ChapterIndexButton number="01" />
+			</div>
+		</header>
+
+		<div class="opening-title">
+			<span class="paper-cut opening-date">{year}</span>
+			<h1 id="edition-title"><span>{theme.slice(0, lastSpace)}</span> <span>{theme.slice(lastSpace + 1)}</span></h1>
+			<ScreenQuote quote={screenQuotes.opening} />
+			<a class="opening-link" href="#the-year" data-chapter-entrance="first-memory">Recorrer el año
+				<svg aria-hidden="true" width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="2">
+					<path d="M11 1v20m-8-8 8 8 8-8" />
+				</svg>
+			</a>
+		</div>
+	</div>
+
+	<script is:inline>
+		// Start before the first paint. Without JavaScript the cover is already complete.
+		{
+			const opening = document.currentScript.closest('.opening');
+			const replay = opening.querySelector('.opening-replay');
+			const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+			function play() {
+				if (reduced.matches || opening.hasAttribute('data-playing')) return;
+				const playback = new AbortController();
+				const options = { signal: playback.signal };
+				function stop() {
+					playback.abort();
+					opening.removeAttribute('data-playing');
+				}
+
+				opening.querySelector('.opening-slate').addEventListener('click', stop, options);
+				opening.addEventListener('animationend', (event) => {
+					if (event.animationName === 'open-frame') stop();
+				}, options);
+				window.addEventListener('keydown', stop, options);
+				window.addEventListener('scroll', stop, options);
+				window.addEventListener('hashchange', stop, options);
+				reduced.addEventListener('change', stop, options);
+				opening.setAttribute('data-playing', '');
+			}
+
+			replay.hidden = false;
+			replay.addEventListener('click', play);
+			if (!location.hash || location.hash === '#opening') play();
+		}
+	</script>
+</section>

@@ -1,11 +1,186 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import ScreenQuote from '../components/ScreenQuote.astro';
+import { editions } from '../data/editions';
+import { screenQuotes } from '../data/screen-quotes';
+import '../styles/barlow.css';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Albani All Stars" lang="es">
+	<main class="home">
+		<div class="home-intro">
+			<h1 lang="en"><span>Albani</span> <span>All Stars</span></h1>
+			<p>Cada temporada reúne lo que vi, escuché y viví ese año.</p>
+			<ScreenQuote quote={screenQuotes.home} />
+		</div>
+
+		<section class="seasons" aria-label="Temporadas">
+			{Object.entries(editions).map(([year, edition]) => {
+				const Cover = edition.available ? 'a' : 'article';
+				return (
+					<Cover class="edition-cover" href={edition.available ? edition.route : undefined}>
+						<span class="preview" data-year={year} aria-hidden="true">{edition.theme}</span>
+						<div class="edition-info">
+							<h2>Temporada {year}</h2>
+							<p>{edition.theme}</p>
+							{edition.available ? (
+								<span class="edition-action">Ver la temporada
+									<svg aria-hidden="true" width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.7">
+										<path d="M0 8h20m-7-7 7 7-7 7" />
+									</svg>
+								</span>
+							) : (
+								<span class="edition-status">En preparación</span>
+							)}
+						</div>
+					</Cover>
+				);
+			})}
+		</section>
+	</main>
 </Layout>
+
+<style>
+	.home {
+		--paper: #f1ede3;
+		--ink: #222228;
+		--cover: #2a3046;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(1.5rem, 5vw, 6rem);
+		box-sizing: border-box;
+		min-height: 100svh;
+		padding: clamp(1.5rem, 6vw, 7rem);
+		background: var(--paper);
+		color: var(--ink);
+		font-family: system-ui, sans-serif;
+	}
+
+	.home-intro {
+		container-type: inline-size;
+	}
+
+	.home-intro h1, .edition-info h2, .preview[data-year="2026"] {
+		margin: 0;
+		font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: -.035em;
+	}
+
+	.home-intro h1 {
+		margin-left: -.025em;
+		font-size: min(28cqw, 14rem);
+		line-height: .81;
+	}
+
+	.home-intro h1 span {
+		display: block;
+	}
+
+	.home-intro p {
+		text-wrap: balance;
+		margin: clamp(1.5rem, 4vw, 2.75rem) 0 0;
+		font-size: clamp(1rem, 1.5vw, 1.25rem);
+		line-height: 1.55;
+	}
+
+	.seasons {
+		display: grid;
+		gap: clamp(1.75rem, 3.5vw, 4rem);
+		container-type: inline-size;
+	}
+
+	.edition-cover {
+		display: grid;
+		grid-template-columns: 37% 1fr;
+		align-items: center;
+		gap: 6%;
+		color: var(--cover);
+		text-decoration: none;
+	}
+
+	.preview {
+		display: grid;
+		place-content: center;
+		box-sizing: border-box;
+		width: 100%;
+		aspect-ratio: 6 / 5;
+		padding-inline: 6%;
+	}
+
+	.preview[data-year="2025"] {
+		background: #421c23;
+		color: #d8c6a5;
+		font: italic 8cqw/.98 Georgia, "Times New Roman", serif;
+		letter-spacing: -.04em;
+		text-align: center;
+	}
+
+	.preview[data-year="2026"] {
+		background: #090a0c;
+		color: #f6efdc;
+		font-size: 8.3cqw;
+		line-height: .81;
+	}
+
+	.edition-cover:focus-visible {
+		outline: 2px solid var(--ink);
+		outline-offset: 5px;
+	}
+
+	.edition-info h2 {
+		font-size: clamp(1.375rem, 8.2cqw, 4rem);
+		line-height: .95;
+		letter-spacing: -.025em;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.edition-info p {
+		margin: .25em 0 0;
+		font-size: clamp(1rem, 4.2cqw, 1.875rem);
+		line-height: 1.3;
+		letter-spacing: -.015em;
+	}
+
+	.edition-action, .edition-status {
+		display: flex;
+		align-items: center;
+		gap: .6rem;
+		margin-top: clamp(.75rem, 5cqw, 2rem);
+		font-size: clamp(.875rem, 3.5cqw, 1rem);
+	}
+
+	.edition-status {
+		color: #625c58;
+	}
+
+	.edition-action {
+		font-weight: 650;
+	}
+
+	.edition-cover:is(:hover, :focus-visible, :active) .edition-action {
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
+	}
+
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.edition-action svg {
+			transition: transform 180ms cubic-bezier(.23, 1, .32, 1);
+		}
+
+		.edition-cover:hover .edition-action svg {
+			transform: translateX(4px);
+		}
+	}
+
+	@media (max-width: 52rem) {
+		.home {
+			grid-template-columns: minmax(0, 36rem);
+			justify-content: center;
+			align-content: center;
+			gap: clamp(2.75rem, 9vw, 4.5rem);
+		}
+	}
+</style>

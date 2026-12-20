@@ -1,0 +1,89 @@
+---
+import ArchiveScene from './ArchiveScene.astro';
+import ScreenQuote from '../ScreenQuote.astro';
+import { filmNotes } from '../../data/2026/archive';
+import { screenQuotes } from '../../data/screen-quotes';
+import { filmTops, genreTops } from '../../data/2026/cinema';
+import '../../styles/2026/cinema.css';
+
+const score = new Intl.NumberFormat('es', { maximumFractionDigits: 2 });
+---
+
+<ArchiveScene id="the-archive">
+	<section class="cinema" aria-label="Películas según mi puntuación">
+		<div class="movie-switch" role="group" aria-label="Elegir una lista de películas">
+			{filmTops.map((group, i) => (
+				<button type="button" aria-pressed={i === 0} aria-controls={`movies-${i}`}>{group.title}</button>
+			))}
+		</div>
+
+		{filmTops.map((group, i) => (
+			<div class="movie-set" id={`movies-${i}`}>
+				<h3>Películas {group.title.toLowerCase()}</h3>
+				{group.items.map(film => (
+					<article class="movie">
+						<img src={`/2026/cinema/${film.id}.webp`} alt="" width="400" height="600" loading="lazy" />
+						<div class="movie-info">
+							<p class="film-year">Cine &nbsp; / &nbsp; {film.year}</p>
+							<h4 class:list={{ long: film.title.length > 19 }}>{film.title}</h4>
+							<p class="film-rating">
+								<span class="stars" aria-hidden="true" style={`--filled: ${film.rating * 20}%`}>★★★★★</span>
+								<span>{score.format(film.rating)} / 5</span>
+							</p>
+							<p class="film-genres">{film.genres.join(' · ')}</p>
+							{filmNotes[film.id] && <p class="film-note">{filmNotes[film.id]}</p>}
+						</div>
+					</article>
+				))}
+			</div>
+		))}
+
+		<div class="movie-nav">
+			<button type="button" aria-label="Película anterior">
+				<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12H2m9-9-9 9 9 9" /></svg>
+			</button>
+			<span class="film-index" aria-hidden="true"></span>
+			<button type="button" aria-label="Película siguiente">
+				<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9" /></svg>
+			</button>
+			<span class="film-status" role="status" aria-atomic="true"></span>
+		</div>
+		<p class="cutoff">5 puestos con empates</p>
+		<ScreenQuote quote={screenQuotes.archive} />
+	</section>
+</ArchiveScene>
+
+<ArchiveScene id="archive-genres">
+	<section class="genre-tops" aria-labelledby="genre-title">
+		<div class="genre-intro">
+			<h3 id="genre-title">Géneros del año</h3>
+			<div class="genre-switch" role="group" aria-label="Elegir cómo ordenar los géneros">
+				{genreTops.map((group, i) => (
+					<button type="button" aria-pressed={i === 0} aria-controls={`genres-${i}`}>{group.title}</button>
+				))}
+			</div>
+		</div>
+		{genreTops.map((group, i) => (
+			<div id={`genres-${i}`} class="genre-list">
+				<h4>{group.title}</h4>
+				<ol role="list">
+					{group.items.map(genre => (
+						<li>
+							<strong>{genre.name}</strong>
+							<span class="genre-bar" aria-hidden="true" style={`--size: ${100 * (i === 0 ? genre.count / group.items[0].count : genre.mean / 5)}%`}></span>
+							{i === 0 ? <span>{genre.count} películas</span> : (
+								<span>{genre.rated} {genre.rated === 1 ? 'nota' : 'notas'} <b>{score.format(genre.mean)} / 5</b></span>
+							)}
+						</li>
+					))}
+				</ol>
+				<p>{i === 0 ? 'Cada película cuenta una vez en cada uno de sus géneros.' : 'El promedio se calcula con la última puntuación que le di a cada película en 2026.'}</p>
+			</div>
+		))}
+		<a href="/2026/cinema/credits.txt">Créditos de los pósteres</a>
+	</section>
+</ArchiveScene>
+
+<script>
+	import '../../scripts/2026/cinema';
+</script>

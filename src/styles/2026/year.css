@@ -1,0 +1,158 @@
+.year-moments {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.year-moment {
+	--scene-accent: var(--print-green);
+	--scene-ink: var(--paper);
+	background: var(--paper);
+	color: var(--pitch-black);
+}
+
+.year-moment[data-memory="signing"] {
+	--scene-accent: #99deca;
+	--scene-ink: var(--pitch-black);
+	background: #0b352d;
+	color: var(--paper);
+}
+
+.year-moment[data-memory="graduation"] {
+	--scene-accent: #10225a;
+}
+
+.year-moment[data-memory="vinotinto"] {
+	--scene-accent: #ffca47;
+	--scene-ink: var(--pitch-black);
+	background: #3e0719;
+	color: var(--paper);
+}
+
+.year-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem 4vw;
+}
+
+.year-header :is(h2, .year-heading) {
+	color: var(--scene-accent);
+	font-size: clamp(3.25rem, min(8vw, 13svh), 9rem);
+	letter-spacing: -.035em;
+	white-space: nowrap;
+}
+
+.year-header p {
+	max-width: 48ch;
+	margin: 0;
+	font-size: clamp(.9375rem, 1.2vw, 1.125rem);
+	line-height: 1.45;
+	text-wrap: balance;
+}
+
+.memory-body {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	align-items: center;
+	column-gap: 6vw;
+	padding-block: clamp(1.5rem, 4svh, 4rem);
+}
+
+.memory-art {
+	width: 100%;
+	max-width: min(75svh, 52rem);
+	justify-self: center;
+}
+
+.memory-copy {
+	max-width: 40rem;
+}
+
+.memory-copy h3 {
+	margin: 0;
+	font: 800 clamp(2.75rem, min(5.5vw, 9svh), 6.75rem)/.94 var(--display-font);
+	text-transform: uppercase;
+	letter-spacing: -.025em;
+	text-wrap: balance;
+}
+
+.memory-copy p {
+	margin: 1.25rem 0 0;
+	max-width: 43ch;
+	font-size: clamp(1rem, 1.4vw, 1.25rem);
+	line-height: 1.5;
+}
+
+@media (min-width: 56rem), (min-width: 40rem) and (orientation: landscape) {
+	.year-moment:nth-child(even) .memory-body {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+	}
+
+	.year-moment:nth-child(even) .memory-art {
+		grid-area: 1 / 2;
+	}
+}
+
+@media (width < 40rem), (width < 56rem) and (orientation: portrait) {
+	.year-header {
+		flex-wrap: wrap;
+	}
+
+	.year-header p {
+		order: 1;
+		flex-basis: 100%;
+		max-width: none;
+	}
+
+	.memory-body {
+		grid-template-columns: minmax(0, 1fr);
+		align-content: center;
+		gap: clamp(1.25rem, 3svh, 2rem);
+		padding-block: clamp(1.25rem, 3svh, 2.5rem);
+	}
+
+	.memory-art {
+		max-width: min(41svh, 32rem);
+	}
+
+	.memory-copy {
+		justify-self: center;
+		width: 100%;
+	}
+
+	.memory-copy h3 {
+		font-size: clamp(2rem, min(10vw, 5.4svh), 4rem);
+	}
+
+	.memory-copy p {
+		margin-top: .75rem;
+		max-width: 54ch;
+	}
+
+}
+
+@media (max-height: 45rem) {
+	.year-moment { padding-block: 1rem; }
+	.year-header { gap: .5rem 3vw; }
+	.year-header p { font-size: .9375rem; line-height: 1.35; }
+	.memory-body { padding-block: 1rem; gap: 1rem 5vw; }
+	.memory-copy p { margin-top: .65rem; line-height: 1.4; }
+}
+
+@media (width < 40rem) and (max-height: 45rem) {
+	.year-moment { padding-block: .75rem; }
+	.year-header :is(h2, .year-heading) { font-size: 2.75rem; }
+	.year-moment:first-child .memory-art { max-width: 32svh; }
+	.memory-copy h3 { font-size: clamp(1.75rem, 8.8vw, 2.25rem); }
+}
+
+@media (min-width: 40rem) and (max-height: 33rem) {
+	.year-moment { padding-block: .65rem; }
+	.year-header :is(h2, .year-heading) { font-size: 2.5rem; }
+	.year-header p { font-size: .875rem; }
+	.memory-art { max-width: 68svh; }
+	.memory-copy h3 { font-size: clamp(1.85rem, 4vw, 2.5rem); }
+	.memory-copy p { font-size: .9375rem; }
+	.memory-body { padding-block: .75rem; }
+}

@@ -1,0 +1,129 @@
+---
+import SceneNav from './SceneNav.astro';
+import ChapterIndexButton from './ChapterIndexButton.astro';
+import { impactQuote, impactStories } from '../../data/2026/impact';
+import '../../styles/2026/impact.css';
+
+const [first, second, emphasis] = impactQuote.beats;
+const scenes = impactStories.map(story => ({ id: `impact-${story.id}`, label: story.navLabel }));
+const number = (value: number) => String(value).padStart(2, '0');
+---
+
+<section class="the-impact" id="the-impact" aria-labelledby="impact-title" data-chapter-entrance="quiet" lang="es" tabindex="-1">
+	<div class="impact-stage scene-page">
+		<header class="impact-intro chapter-title-row">
+			<h2 id="impact-title">Lo que me marcó</h2>
+			<ChapterIndexButton number="05" />
+		</header>
+		<figure class="impact-quote">
+			<blockquote>
+				<span class="impact-beat">{first}</span>{' '}
+				<span><span class="impact-beat">{second}</span> <strong class="impact-beat">{emphasis}<svg aria-hidden="true" viewBox="0 0 320 150" fill="none">
+					<path pathLength="1" d="M277 15C213 -2 19 18 8 92C-3 174 292 141 310 64C324 3 184 -1 87 36" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+				</svg></strong></span>
+			</blockquote>
+			<figcaption>
+				{impactQuote.character}, de <cite><a href={impactQuote.source}>{impactQuote.film}</a></cite>. Traducción libre.
+			</figcaption>
+		</figure>
+
+		<SceneNav
+			label="Lo que me marcó"
+			previous={{ id: 'archive-reading', label: 'Lecturas' }}
+			next={scenes[0]}
+			total={scenes.length + 1}
+		/>
+	</div>
+
+	<ol class="impact-stories" role="list">
+		{impactStories.map((story, index) => (
+			<li class="impact-scene scene-page" id={scenes[index].id} data-scene={story.id} tabindex="-1">
+				<header class="impact-intro chapter-title-row">
+					<span class="impact-heading" aria-hidden="true">Lo que me marcó</span>
+					<ChapterIndexButton number="05" />
+				</header>
+				<div class="impact-story">
+					<div class="impact-art" role="img" aria-label={story.collage.alt}>
+						<span class="impact-print"></span>
+						<div class="impact-back">
+							<img
+								src={`/2026/impact/${story.collage.background.file}`}
+								width={story.collage.background.width}
+								height={story.collage.background.height}
+								alt=""
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+						<span class="impact-accent"></span>
+						<div class="impact-front">
+							<img
+								src={`/2026/impact/${story.collage.foreground.file}`}
+								width={story.collage.foreground.width}
+								height={story.collage.foreground.height}
+								alt=""
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+						{story.collage.code && (
+							<div class="impact-code" aria-hidden="true">
+								{story.collage.code.map(line => <code>{line}</code>)}
+							</div>
+						)}
+						<span class="impact-spark"></span>
+					</div>
+					<div class="impact-copy">
+						<p class="impact-label">
+							<span>{number(index + 1)} / {number(impactStories.length)}</span>{' '}
+							{story.title}
+						</p>
+						<h3>{story.sceneTitle}</h3>
+						<p class="impact-experience">{story.experience}</p>
+						{'dedication' in story ? (
+							<figure class="impact-dedication">
+								<blockquote class="impact-takeaway">«{story.dedication.text}».</blockquote>
+								<figcaption>
+									Versión libre de <a href={story.dedication.source} lang="en">«{story.dedication.song}»</a>, de <cite>{story.dedication.film}</cite>.
+								</figcaption>
+							</figure>
+						) : (
+							<p class="impact-takeaway">{story.takeaway}</p>
+						)}
+					</div>
+				</div>
+				<div>
+					{index === scenes.length - 1 && (
+						<footer class="impact-footer">
+							<details>
+								<summary>Créditos de fotografía</summary>
+								<p>Composiciones hechas con fotografías de <a href="https://unsplash.com/license">Unsplash</a>.</p>
+								<ul>
+									{impactStories.map(({ sceneTitle, collage }) => (
+										<li>
+											<strong>{sceneTitle}</strong>
+											<a href={collage.background.source}>{collage.background.photographer}</a>
+											{' y '}
+											<a href={collage.foreground.source}>{collage.foreground.photographer}</a>
+										</li>
+									))}
+								</ul>
+							</details>
+						</footer>
+					)}
+					<SceneNav
+						label={story.navLabel}
+						previous={scenes[index - 1] ?? { id: 'the-impact', label: 'La frase' }}
+						next={scenes[index + 1] ?? { id: 'end-credits', label: 'Créditos' }}
+						position={index + 1}
+						total={scenes.length + 1}
+					/>
+				</div>
+			</li>
+		))}
+	</ol>
+</section>
+
+<script>
+	import '../../scripts/2026/impact';
+</script>

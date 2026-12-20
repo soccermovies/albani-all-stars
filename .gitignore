@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Exportaciones personales de Letterboxd
+/src/data/2026/*.csv

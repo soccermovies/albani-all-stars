@@ -1,0 +1,29 @@
+---
+import SceneNav from './SceneNav.astro';
+import ChapterIndexButton from './ChapterIndexButton.astro';
+import { archiveCollections } from '../../data/2026/archive';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const screens = [
+	{ id: 'the-archive', label: 'Cine' },
+	{ id: 'archive-genres', label: 'Géneros' },
+	...archiveCollections.map(collection => ({ id: collection.id, label: collection.title })),
+];
+const index = screens.findIndex(screen => screen.id === id);
+---
+
+<div class="scene-page archive-scene" id={index === 0 ? undefined : id} tabindex={index === 0 ? undefined : -1}>
+	<header class="archive-header">
+		{index === 0 ? <h2 id="archive-title">El archivo</h2> : <span aria-hidden="true">El archivo</span>}
+		<ChapterIndexButton number="04" />
+	</header>
+	<slot />
+	<SceneNav
+		label={`Archivo · ${screens[index].label}`}
+		previous={screens[index - 1] ?? { id: 'the-awards', label: 'Los premios' }}
+		next={screens[index + 1] ?? { id: 'the-impact', label: 'Lo que me marcó' }}
+		position={index}
+		total={screens.length}
+	/>
+</div>

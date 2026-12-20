@@ -1,0 +1,15 @@
+---
+interface Props {
+	number: string;
+	showFolio?: boolean;
+}
+
+const { number, showFolio = true } = Astro.props;
+---
+
+<span class="scene-folio chapter-folio">
+	{showFolio && <span aria-hidden="true">{number} / 06</span>}
+	<button type="button" class="chapter-index-trigger" data-chapter={number} aria-haspopup="dialog" aria-controls="chapter-index" hidden>
+		Índice
+	</button>
+</span>

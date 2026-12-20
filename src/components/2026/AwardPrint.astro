@@ -1,0 +1,74 @@
+---
+import type { FavoriteArt } from '../../data/2026/awards';
+
+interface Props {
+	art: FavoriteArt | { kind: 'quote' };
+}
+const { art } = Astro.props;
+---
+
+{art.kind === 'shirt' ? (
+	<svg class="print shirt" data-team={art.team} viewBox="0 0 360 320" aria-hidden="true" fill="var(--cloth)">
+		<path class="outline" d="M137 11Q180 26 223 11L285 31 348 100 294 146 265 113 272 294 203 307 154 301 89 306 95 113 66 146 12 100 75 31Z" />
+		<path fill="var(--sleeve)" d="M76 31Q104 71 95 113L66 146 12 100ZM284 31Q256 71 265 113L294 146 348 100Z" />
+		<path fill="none" stroke="var(--trim)" stroke-width="10" d="M20 91L74 136M340 91L286 136M137 15Q180 53 223 15" />
+		<path fill="var(--trim)" d="M137 11Q180 26 223 11Q180 42 137 11" />
+		<path opacity=".15" fill="#080d29" d="M95 113L117 181 99 161 112 252 89 306ZM265 113L246 203 262 185 243 272 272 294ZM111 293L199 265 154 290Z" />
+		<path d="M93 293L157 289 204 295 269 283" fill="none" stroke="var(--trim)" stroke-width="2" stroke-dasharray="4 3"/>
+		<g fill="var(--ink)" text-anchor="middle" font-weight="800">
+			<text x="180" y="85" font-size={art.lettering.length > 7 ? 30 : 38}>{art.lettering.toUpperCase()}</text>
+			{art.number ? (
+				<text x="180" y="247" font-size="197" letter-spacing="-5">{art.number}</text>
+			) : (
+				<>
+					<path d="M180 97L190 149 234 117 202 161 254 171 202 181 234 225 190 193 180 245 170 193 126 225 158 181 106 171 158 161 126 117 170 149Z"/>
+					<text x="180" y="272" font-size="24" letter-spacing="2">FEMENINO</text>
+				</>
+			)}
+		</g>
+	</svg>
+) : art.kind === 'wicked' ? (
+	<svg class="print" viewBox="0 0 360 320" aria-hidden="true">
+		<circle class="outline" cx="180" cy="156" r="143" fill="#f5a1c9" />
+		<path fill="#0a8357" d="M57 233L296 72A142 142 0 0 1 57 233Z"/>
+		<g transform="rotate(-9 180 176)">
+			<path fill="#091335" stroke="#f6efdc" stroke-width="5" stroke-linejoin="round" d="M9 227Q44 206 100 198L174 42 240 91 196 84 249 197Q315 204 351 229Q229 262 9 227Z"/>
+			<path fill="#13b87d" d="M113 182Q165 200 240 182L249 197Q177 219 101 198ZM177 64L143 167 124 164Z"/>
+			<path fill="#ffca47" d="M227 133L232 153 252 158 232 163 227 184 222 163 202 158 222 153Z"/>
+		</g>
+	</svg>
+) : (
+	<svg class="print" viewBox="0 0 360 320" aria-hidden="true">
+		<path class="outline" fill="var(--paper)" d="M183 27C72 27 9 70 9 140Q9 228 135 247L206 302 193 251C296 248 351 212 351 137Q351 27 183 27Z"/>
+		<text x="174" y="196" text-anchor="middle" fill="var(--award-ink)" font-weight="800" font-size="108" letter-spacing="-3">N.º <tspan fill="#cb2027" font-size="152">1</tspan></text>
+		<path d="M79 217L285 207 253 218 101 227Z" fill="#cb2027"/>
+	</svg>
+)}
+
+<style>
+	.print {
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		width: 82%;
+		height: 100%;
+		overflow: visible;
+		font-family: var(--display-font);
+		transform: rotate(-6deg);
+		filter: drop-shadow(-.95cqi .8cqi #ff3564) drop-shadow(.9cqi -.55cqi #46e5ec);
+	}
+	.outline {
+		stroke: var(--award-ink);
+		stroke-width: 6;
+		stroke-linejoin: round;
+	}
+	.shirt {
+		--cloth: #f9f5ed;
+		--sleeve: var(--cloth);
+		--ink: #142452;
+		--trim: #9266ce;
+	}
+	[data-team="chelsea"] { --cloth: #1643c1; --ink: white; --trim: #f2f2ff; }
+	[data-team="arsenal"] { --cloth: #cb132f; --ink: white; --trim: #cb132f; --sleeve: white; }
+	[data-team="england"] { --cloth: #b21b32; --ink: white; --trim: #f9f5ed; --sleeve: #182554; }
+</style>

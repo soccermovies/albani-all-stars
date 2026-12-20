@@ -1,0 +1,644 @@
+@import "./barlow.css";
+@import "./2026/scenes.css";
+@import "./2026/year.css";
+
+.edition-2026 {
+	--pitch-black: #090a0c;
+	--stadium-red: #8f1725;
+	--pitch-green: #253c32;
+	--vintage-white: #e5dfd2;
+	--cosmic-amber: #d78a43;
+	/* Shared print treatment for the first three scenes. */
+	--paper: #f6efdc;
+	--print-red: #f03527;
+	--print-green: #154837;
+	--print-blue: #173dab;
+	--paper-edge: url("/2026/paper-edge.svg");
+	--grain: url("/2026/grain.svg");
+	--star: polygon(50% 0, 56% 36%, 88% 12%, 64% 44%, 100% 50%, 64% 56%, 88% 88%, 56% 64%, 50% 100%, 44% 64%, 12% 88%, 36% 56%, 0 50%, 36% 44%, 12% 12%, 44% 36%);
+	--folio-font: "Courier New", monospace;
+	--gutter: clamp(1.25rem, 5vw, 5rem);
+	--display-font: "Barlow Condensed", "Arial Narrow", sans-serif;
+	background: var(--pitch-black);
+	color: var(--vintage-white);
+	font-family: system-ui, sans-serif;
+}
+
+.edition-2026 ::selection {
+	background: var(--cosmic-amber);
+	color: var(--pitch-black);
+}
+
+.edition-2026 :focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 5px;
+}
+
+.opening-cover {
+	box-sizing: border-box;
+	min-height: 100svh;
+	padding: clamp(1.25rem, 4vh, 3rem) var(--gutter);
+}
+
+.opening,
+.year-moment,
+.the-awards {
+	position: relative;
+	isolation: isolate;
+}
+
+.scene-folio {
+	display: flex;
+	align-items: center;
+	gap: 1.1em;
+	font: 700 clamp(.75rem, 1vw, .95rem)/1 var(--folio-font);
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.paper-cut {
+	position: relative;
+	isolation: isolate;
+	display: block;
+	width: fit-content;
+	padding: .13em .55em .22em;
+	transform: rotate(-5deg);
+	color: var(--pitch-black);
+	font: 800 clamp(1.8rem, 3.3vw, 3.6rem)/1 var(--display-font);
+	letter-spacing: -.02em;
+}
+
+.paper-cut::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	background: var(--grain) var(--cut-color, var(--paper));
+	background-blend-mode: soft-light;
+	mask: var(--paper-edge) center / 100% 100%;
+}
+
+.opening-cover {
+	position: relative;
+	display: grid;
+	grid-template-rows: auto 1fr;
+	row-gap: 2.5rem;
+	color: var(--paper);
+	background: var(--pitch-black);
+}
+
+.opening-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.opening-label {
+	border-right: 1px solid currentColor;
+	padding-right: 1.1em;
+}
+
+.opening-brand {
+	display: flex;
+	gap: .38em;
+	align-items: center;
+	min-height: 44px;
+	color: inherit;
+	font: 800 clamp(1.4rem, 2vw, 2rem)/1 var(--display-font);
+	letter-spacing: -.02em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.opening-brand::before,
+.slate-brand::before {
+	content: "";
+	width: 1.45em;
+	aspect-ratio: 1;
+	background: var(--print-red);
+	clip-path: var(--star);
+}
+
+.opening-brand:hover::before {
+	background: currentColor;
+}
+
+.opening-replay {
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	color: inherit;
+	background: transparent;
+	cursor: pointer;
+}
+
+.opening-replay svg {
+	display: block;
+	margin: auto;
+}
+
+.opening-replay:hover {
+	color: var(--print-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.opening-replay {
+		display: none;
+	}
+}
+
+.opening-title {
+	align-self: center;
+	padding-bottom: 3svh;
+}
+
+.opening-date {
+	margin: 0 0 clamp(.65rem, 1.5svh, 1.5rem) -.12em;
+}
+
+.opening-title h1,
+.the-year h2,
+.year-heading,
+.the-awards h2,
+.archive-header > span:first-child,
+.the-archive h2,
+.the-impact h2,
+.end-credits h2,
+.opening-slate {
+	margin: 0;
+	font-family: var(--display-font);
+	font-weight: 800;
+	line-height: 0.84;
+	letter-spacing: -0.025em;
+	text-transform: uppercase;
+}
+
+.opening-title h1 {
+	width: fit-content;
+	font-size: clamp(4rem, min(21vw, 32svh), 24rem);
+	line-height: .81;
+	letter-spacing: -.035em;
+	margin-left: -.025em;
+}
+
+.opening-title h1 span {
+	display: block;
+}
+
+.opening-title > .screen-quote {
+	--quote-margin: clamp(1.5rem, 3.8svh, 2.75rem) 0;
+	--quote-size: clamp(1.12rem, 1.65vw, 1.5rem);
+}
+
+.opening-slate {
+	display: none;
+}
+
+.opening-link {
+	display: inline-flex;
+	min-height: 44px;
+	width: fit-content;
+	align-items: center;
+	gap: 1.25rem;
+	color: inherit;
+	font-size: 0.9375rem;
+	font-weight: 650;
+	text-underline-offset: 0.25em;
+}
+
+.opening-link:hover {
+	text-decoration-thickness: 2px;
+}
+
+.opening .opening-link {
+	gap: 1.5rem;
+	padding: .25rem 1.3rem;
+	color: var(--paper);
+	background: #bd1e18;
+	font: 800 clamp(1.2rem, 1.55vw, 1.6rem)/1 var(--display-font);
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.opening .opening-link:hover,
+.opening .opening-link:focus-visible {
+	background: var(--paper);
+	color: var(--pitch-black);
+	outline-color: var(--paper);
+}
+
+@media (min-width: 44rem) and (min-height: 35rem) {
+	.opening-title {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: end;
+	}
+
+	.opening-date,
+	.opening-title h1 {
+		grid-column: 1 / -1;
+	}
+
+	.opening-title > .screen-quote {
+		margin-bottom: 0;
+	}
+}
+
+@media (max-aspect-ratio: 1/1) {
+	.opening-title h1 {
+		font-size: 22vw;
+	}
+
+	.opening-title > .screen-quote {
+		--quote-margin: 1.35rem 0;
+	}
+}
+
+@media (max-width: 35rem) {
+	.opening-label {
+		display: none;
+	}
+
+	.opening-brand {
+		font-size: min(5.9vw, 1.4rem);
+	}
+}
+
+/* Keep the entry link in reach on phones held sideways. */
+@media (orientation: landscape) and (max-height: 35rem) {
+	.opening-cover {
+		padding-block: .75rem;
+		row-gap: .75rem;
+	}
+
+	.opening-title {
+		padding-bottom: 0;
+	}
+
+	.opening-date {
+		position: absolute;
+		right: var(--gutter);
+		bottom: .5rem;
+	}
+
+	.opening-title h1 {
+		font-size: min(16vw, 23svh);
+	}
+
+	.opening-title > .screen-quote {
+		--quote-margin: .75rem 0;
+	}
+}
+
+.year-moment::before,
+.the-awards::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--grain);
+	opacity: .19;
+	pointer-events: none;
+}
+
+.the-awards h2 {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	letter-spacing: -.035em;
+}
+
+.the-awards {
+	--award-gold: #ffca47;
+	--award-ink: #091335;
+	color: var(--paper);
+	background: var(--print-blue);
+	--scene-accent: var(--award-gold);
+}
+
+.the-awards h2 {
+	font-size: clamp(3rem, min(9vw, 12svh), 9rem);
+}
+
+.the-awards .scene-folio,
+.the-awards h2 svg {
+	color: var(--award-gold);
+}
+
+.the-awards h2 svg {
+	display: inline-block;
+	vertical-align: top;
+	width: .45em;
+	margin: -.04em 0 0 .08em;
+}
+
+.award-picker:not([hidden]) {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: .45rem;
+	margin-top: clamp(1rem, 2.6svh, 2rem);
+	border-block: 1px solid #f6efdc88;
+	padding-block: .35rem;
+}
+
+.award-picker > button {
+	width: 44px;
+	padding: 0;
+	border: none;
+	background: none;
+	color: var(--award-gold);
+	font-size: 1.75rem;
+	cursor: pointer;
+}
+
+.award-selector {
+	position: relative;
+	display: flex;
+	gap: .25rem;
+	overflow-x: auto;
+	scrollbar-width: none;
+	overscroll-behavior-inline: contain;
+}
+
+.award-indicator {
+	position: absolute;
+	height: 3px;
+	background: var(--award-gold);
+	pointer-events: none;
+	transform-origin: left center;
+}
+
+.award-selector button {
+	min-height: 44px;
+	padding: .3rem .6em;
+	flex: 1 0 auto;
+	white-space: nowrap;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: 800 clamp(1.05rem, 1.45vw, 1.6rem)/1 var(--display-font);
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+@media (hover: hover) {
+	.award-selector button:hover { background: var(--award-ink); }
+}
+
+.award-selector button[aria-pressed="true"] {
+	color: var(--award-ink);
+	background: var(--paper);
+}
+
+.the-awards .award-selector button:focus-visible {
+	outline-color: var(--award-gold);
+	outline-offset: -3px;
+}
+
+.award-announcement {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.awards-list {
+	display: grid;
+	align-content: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (max-width: 48rem) {
+	.award-selector { scroll-snap-type: x mandatory; }
+	.award-selector button {
+		flex: 0 0 calc((100% - .5rem) / 3);
+		padding-inline: 0;
+		scroll-snap-align: center;
+	}
+
+	.the-awards h2 {
+		font-size: clamp(2.3rem, 12.7vw, 5.75rem);
+	}
+}
+
+@media (max-width: 23rem) {
+	.award-selector button { flex-basis: calc(50% - .125rem); font-size: 1rem; }
+}
+
+@media (min-width: 34rem) and (max-height: 30rem) and (orientation: landscape) {
+	.the-awards { padding-top: 1rem; }
+	.the-awards h2 { font-size: 2.75rem; }
+	.award-picker:not([hidden]) { margin-top: .75rem; }
+	.award-selector button { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* One beat of Loser at 83 BPM. The view-transition snapshots live on html. */
+	html:has(.edition-2026) {
+		--beat: calc(60s / 83);
+		--half-beat: calc(var(--beat) / 2);
+		--quarter-beat: calc(var(--beat) / 4);
+		--ease-out: cubic-bezier(.22, 1, .36, 1);
+	}
+
+	.opening-replay svg,
+	.opening-link svg {
+		transition: transform var(--quarter-beat) var(--ease-out);
+	}
+
+	@media (hover: hover) {
+		.opening-replay:hover svg { transform: rotate(-40deg); }
+		.opening-link:hover svg { transform: translateY(3px); }
+	}
+
+	/* Beat 1: assemble the wordmark on black. */
+	.opening[data-playing] .opening-slate {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		background: var(--print-red);
+		cursor: pointer;
+	}
+
+	.slate-brand,
+	.opening-slate::before,
+	.slate-year {
+		grid-area: 1 / 1;
+	}
+
+	.slate-brand {
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: .3em;
+		width: 100%;
+		height: 100%;
+		background: var(--pitch-black);
+		font-size: min(10vw, 20svh);
+		animation: chapter-cut-out var(--beat) step-end forwards;
+	}
+
+	.slate-brand::before {
+		animation: star-in var(--half-beat) var(--ease-out);
+	}
+
+	/* Beat 2: two graphic cuts, a black star and the year on red. */
+	.opening-slate::before {
+		content: "";
+		width: min(74vw, 76svh);
+		aspect-ratio: 1;
+		background: var(--pitch-black);
+		clip-path: var(--star);
+		animation: star-cut var(--half-beat) step-end var(--beat) both;
+	}
+
+	.slate-year {
+		color: var(--pitch-black);
+		font-size: min(46vw, 90svh);
+		letter-spacing: -.015em;
+		padding: 0 .02em .11em 0;
+		animation:
+			chapter-cut-in calc(var(--beat) * 1.5) step-end backwards,
+			year-hit var(--half-beat) step-end calc(var(--beat) * 1.5) forwards;
+	}
+
+	/* Beat 3: open the frame and bring the two lines in from opposite sides. */
+	.opening[data-playing] .opening-cover {
+		overflow: clip;
+		animation:
+			frame-delay calc(var(--beat) * 2) step-end backwards,
+			open-frame var(--beat) var(--ease-out) calc(var(--beat) * 2) backwards;
+	}
+
+	.opening[data-playing] :is(.opening-date, .opening-header, .opening-title > .screen-quote, .opening-link) {
+		animation: frame-delay calc(var(--beat) * 2.5) step-end backwards;
+	}
+
+	.opening[data-playing] h1 span {
+		animation: title-in var(--half-beat) var(--ease-out) calc(var(--beat) * 2) backwards;
+	}
+
+	.opening[data-playing] h1 span + span {
+		--offset: 9%;
+		animation-delay: calc(var(--beat) * 2.25);
+	}
+
+	@keyframes star-in {
+		from { transform: rotate(-45deg) scale(.35); }
+	}
+
+	@keyframes star-cut {
+		0% { transform: scale(.78) rotate(-12deg); }
+		50% { transform: scale(1); }
+		100% { visibility: hidden; }
+	}
+
+	@keyframes year-hit {
+		0% { transform: scale(1.12) rotate(-4deg); }
+		50% { transform: none; }
+		100% { visibility: hidden; }
+	}
+
+	@keyframes frame-delay {
+		from { clip-path: inset(50%); }
+		to { clip-path: inset(0); }
+	}
+
+	@keyframes open-frame {
+		0% { transform: scale(.76); animation-timing-function: step-end; }
+		25% { transform: scale(.9); }
+		100% { transform: none; }
+	}
+
+	@keyframes title-in {
+		from { transform: translateX(var(--offset, -4%)); }
+	}
+
+	html[data-chapter-transition] {
+		--chapter-quiet: calc(var(--beat) / 3);
+	}
+
+	html[data-chapter-transition]::view-transition {
+		pointer-events: none;
+	}
+
+	html[data-chapter-transition]:where(:not([data-chapter-transition="quiet"]))::view-transition {
+		background: #090a0c;
+	}
+
+	html[data-chapter-transition]:where(:not([data-chapter-transition="quiet"]))::view-transition-group(root) {
+		animation: none;
+	}
+
+	html[data-chapter-transition]:where(:not([data-chapter-transition="quiet"]))::view-transition-old(root) {
+		mix-blend-mode: normal;
+		animation: none;
+	}
+
+	html[data-chapter-transition]:where(:not([data-chapter-transition="quiet"]))::view-transition-new(root) {
+		mix-blend-mode: normal;
+	}
+
+	html[data-chapter-transition="first-memory"]::view-transition-new(root) {
+		animation: memory-frame var(--half-beat) var(--ease-out) both;
+	}
+
+	html[data-chapter-transition="forward"]::view-transition-new(root) {
+		animation: memory-forward var(--half-beat) var(--ease-out) both;
+	}
+
+	html[data-chapter-transition="back"]::view-transition-new(root) {
+		animation: memory-back var(--half-beat) var(--ease-out) both;
+	}
+
+	@keyframes memory-forward {
+		from { clip-path: polygon(0 115%, 100% 100%, 100% 100%, 0 100%); }
+		to { clip-path: polygon(0 0, 100% -15%, 100% 100%, 0 100%); }
+	}
+
+	@keyframes memory-back {
+		from { clip-path: polygon(0 0, 100% 0, 100% -15%, 0 0); }
+		to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 115%); }
+	}
+
+	html[data-chapter-transition="frame"]::view-transition-new(root) {
+		animation: chapter-frame var(--half-beat) var(--ease-out) both;
+	}
+
+	html[data-chapter-transition="quiet"]::view-transition-group(root),
+	html[data-chapter-transition="quiet"]::view-transition-old(root),
+	html[data-chapter-transition="quiet"]::view-transition-new(root) {
+		animation-duration: var(--chapter-quiet);
+	}
+
+	@keyframes chapter-cut-out {
+		to {
+			visibility: hidden;
+		}
+	}
+
+	@keyframes chapter-cut-in {
+		from {
+			visibility: hidden;
+		}
+	}
+
+	@keyframes chapter-frame {
+		0%, 18% { clip-path: inset(12% 20% 16% 12%); }
+		100% { clip-path: inset(0); }
+	}
+
+	@keyframes memory-frame {
+		0% { clip-path: var(--memory-strip, inset(25% 3%)); }
+		100% { clip-path: inset(0); }
+	}
+}

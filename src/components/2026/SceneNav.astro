@@ -1,0 +1,31 @@
+---
+interface Props {
+	label: string;
+	previous: { id: string; label: string };
+	next: { id: string; label: string };
+	position?: number;
+	total?: number;
+}
+
+const { label, previous, next, position = 0, total = 0 } = Astro.props;
+---
+
+<nav class="scene-nav" aria-label={label}>
+	<a href={`#${previous.id}`} rel="prev">
+		<svg aria-hidden="true" width="18" height="20" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="2.5">
+			<path d="M11 23V3m-8 8 8-8 8 8" />
+		</svg>
+		{previous.label}
+	</a>
+	<slot>
+		<span class="scene-progress" aria-hidden="true">
+			{Array.from({ length: total }, (_, step) => <span class:list={{ current: position === step }} />)}
+		</span>
+	</slot>
+	<a href={`#${next.id}`} rel="next">
+		{next.label}
+		<svg aria-hidden="true" width="18" height="20" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="2.5">
+			<path d={next.id === 'opening' ? 'M11 23V3m-8 8 8-8 8 8' : 'M11 1v20m-8-8 8 8 8-8'} />
+		</svg>
+	</a>
+</nav>

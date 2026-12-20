@@ -1,0 +1,580 @@
+.the-impact {
+	background: var(--pitch-black);
+	color: var(--paper);
+	--impact-red: #ff4b38;
+}
+
+.the-impact .scene-page {
+	--scene-accent: var(--impact-red);
+	--scene-ink: var(--pitch-black);
+	overflow-x: clip;
+	touch-action: pan-y pinch-zoom;
+}
+
+.impact-heading {
+	font: 800 1em/.84 var(--display-font);
+	text-transform: uppercase;
+	letter-spacing: -.025em;
+}
+
+.impact-intro :is(h2, .impact-heading) {
+	display: flex;
+	align-items: center;
+	gap: .3em;
+	font-size: clamp(2rem, 3.8vw, 4.5rem);
+}
+
+.impact-intro :is(h2, .impact-heading)::before {
+	content: "";
+	width: .93em;
+	aspect-ratio: 1;
+	background: var(--impact-red);
+	clip-path: var(--star);
+}
+
+.impact-intro .scene-folio {
+	margin-left: auto;
+}
+
+.impact-quote {
+	align-self: center;
+	width: 100%;
+	margin: 1.5rem auto;
+	text-align: center;
+}
+
+.impact-quote blockquote {
+	margin: 0;
+	font: 800 min(14vw, 23svh, 17rem)/.84 var(--display-font);
+	text-transform: uppercase;
+	letter-spacing: -.035em;
+}
+
+.impact-quote blockquote > span {
+	display: block;
+}
+
+.impact-beat {
+	display: inline-block;
+}
+
+.impact-quote strong {
+	position: relative;
+	color: var(--impact-red);
+	font-weight: inherit;
+}
+
+.impact-quote svg {
+	position: absolute;
+	width: 109%;
+	left: -4.5%;
+	top: -.28em;
+	color: var(--paper);
+	transform: rotate(-5deg);
+}
+
+.impact-quote figcaption {
+	width: fit-content;
+	margin-inline: auto;
+	margin-top: clamp(3rem, 3.5vw, 4rem);
+	font: .95rem/1.4 var(--folio-font);
+	text-wrap: balance;
+}
+
+.impact-quote a,
+.impact-dedication a {
+	color: inherit;
+	text-underline-offset: .18em;
+}
+
+.impact-dedication,
+.impact-dedication blockquote {
+	margin: 0;
+}
+
+.impact-dedication figcaption {
+	margin-top: .5rem;
+	font: .8125rem/1.45 var(--folio-font);
+}
+
+.impact-stories {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.impact-story {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: center;
+	align-content: center;
+	gap: clamp(2rem, 6vw, 8rem);
+	padding-block: clamp(1.25rem, 3svh, 3rem);
+}
+
+.the-impact .impact-scene:nth-child(odd) {
+	--scene-ink: var(--paper);
+	background: var(--paper);
+	color: var(--pitch-black);
+	--impact-red: #b32118;
+}
+
+.impact-scene:nth-child(even) .impact-copy {
+	grid-area: 1 / 1;
+	justify-self: end;
+}
+
+.impact-copy {
+	max-width: 41rem;
+}
+
+.impact-copy p {
+	margin: 0;
+}
+
+.impact-label {
+	display: flex;
+	align-items: center;
+	gap: 1em;
+	text-transform: uppercase;
+	font: 700 clamp(.8rem, 1.05vw, 1.05rem)/1.3 var(--folio-font);
+	letter-spacing: .035em;
+}
+
+.impact-label span {
+	white-space: nowrap;
+	padding-right: 1em;
+	color: var(--impact-red);
+	border-right: 1px solid currentColor;
+}
+
+.impact-copy h3 {
+	margin: .18em 0 .26em;
+	font: 800 clamp(3rem, 7.7vw, 8rem)/.85 var(--display-font);
+	text-transform: uppercase;
+	text-wrap: balance;
+	letter-spacing: -.035em;
+}
+
+.impact-copy .impact-experience {
+	max-width: 48ch;
+	font-size: clamp(1rem, 1.25vw, 1.25rem);
+	line-height: 1.55;
+}
+
+.impact-copy .impact-takeaway {
+	max-width: 40ch;
+	margin-top: 1em;
+	padding-left: .9em;
+	border-left: .14em solid var(--impact-red);
+	font: italic clamp(1.2rem, 1.7vw, 1.75rem)/1.35 Georgia, serif;
+}
+
+/* El marco mantiene la escala de las dos fotos y reserva su espacio antes de cargar. */
+.impact-art {
+	position: relative;
+	isolation: isolate;
+	container-type: inline-size;
+	width: 100%;
+	max-width: min(75svh, 48rem);
+	aspect-ratio: 6 / 5;
+	justify-self: center;
+}
+
+.impact-art > *, .impact-art img {
+	position: absolute;
+}
+
+.impact-art img {
+	display: block;
+	height: auto;
+	max-width: none;
+	width: 100%;
+	filter: grayscale(1) contrast(1.2);
+	mask: var(--cutout, none) center / 100% 100% no-repeat;
+}
+
+.impact-back, .impact-front {
+	inset: 0;
+	overflow: clip;
+}
+
+.impact-print {
+	background: var(--grain) var(--print-red);
+	background-blend-mode: multiply;
+}
+
+.impact-spark {
+	width: 15%;
+	aspect-ratio: 1;
+	background: currentColor;
+	clip-path: var(--star);
+	transform: rotate(10deg);
+}
+
+.impact-accent {
+	background: var(--paper) var(--grain);
+	background-blend-mode: soft-light;
+	mask: var(--paper-edge) center / 100% 100%;
+}
+
+/* Las máscaras SVG siguen los contornos de las fotos originales. */
+[data-scene="farm"] .impact-print {
+	width: 67%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	top: 4%;
+	right: 7%;
+}
+
+[data-scene="farm"] .impact-back {
+	transform: rotate(-4deg);
+}
+
+[data-scene="farm"] .impact-back img {
+	--cutout: url("/2026/impact/farm.svg");
+	top: 9%;
+}
+
+[data-scene="farm"] .impact-accent {
+	width: 75%;
+	height: 6%;
+	bottom: 10%;
+	right: 2%;
+	transform: rotate(-7deg);
+	background-color: var(--pitch-black);
+}
+
+[data-scene="farm"] .impact-front {
+	filter: drop-shadow(.65cqw -.8cqw var(--paper));
+}
+
+[data-scene="farm"] .impact-front img {
+	--cutout: url("/2026/impact/observer.svg");
+	width: 54%;
+	left: 4%;
+	bottom: 2%;
+	filter: brightness(0);
+	clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+}
+
+[data-scene="farm"] .impact-spark {
+	top: 8%;
+	left: 9%;
+}
+
+/* El encuadre de los edificios y el umbral se inclinan en direcciones opuestas. */
+[data-scene="first-job"] .impact-back {
+	inset: 3% 9% 10% 7%;
+	transform: rotate(5deg);
+	mask: var(--paper-edge) center / 100% 100%;
+}
+
+[data-scene="first-job"] .impact-back img {
+	top: -26%;
+}
+
+[data-scene="first-job"] .impact-print {
+	left: 5%;
+	top: 11%;
+	width: 79%;
+	height: 79%;
+	transform: rotate(-5deg);
+	background-color: var(--paper);
+	mask: var(--paper-edge) center / 100% 100%;
+}
+
+[data-scene="first-job"] .impact-accent {
+	width: 34%;
+	height: 73%;
+	top: 19%;
+	left: 36%;
+	background-color: var(--print-red);
+	transform: skewY(-7deg);
+}
+
+[data-scene="first-job"] .impact-front {
+	filter: drop-shadow(-.75cqw .5cqw var(--paper));
+}
+
+[data-scene="first-job"] .impact-front img {
+	--cutout: url("/2026/impact/walking.svg");
+	width: 250%;
+	left: -48%;
+	top: -76%;
+	filter: brightness(0);
+}
+
+[data-scene="first-job"] .impact-spark {
+	top: 1%;
+	right: 0;
+	background: var(--impact-red);
+}
+
+[data-scene="projects"] .impact-print {
+	width: 78%;
+	height: 69%;
+	left: 10%;
+	top: 13%;
+	transform: rotate(-8deg);
+	mask: var(--paper-edge) center / 100% 100%;
+}
+
+[data-scene="projects"] .impact-back {
+	filter: drop-shadow(.75cqw -.8cqw var(--paper));
+}
+
+[data-scene="projects"] .impact-back img {
+	--cutout: url("/2026/impact/computer.svg");
+	width: 122%;
+	left: -24%;
+	top: -4%;
+	transform: rotate(-4deg);
+}
+
+[data-scene="projects"] .impact-accent {
+	width: 36%;
+	height: 7%;
+	left: 12%;
+	bottom: 14%;
+	transform: rotate(4deg);
+}
+
+[data-scene="projects"] .impact-front {
+	filter: drop-shadow(-.85cqw -.5cqw var(--paper));
+}
+
+[data-scene="projects"] .impact-front img {
+	--cutout: url("/2026/impact/profile.svg");
+	width: 49%;
+	right: 1%;
+	top: 8%;
+	filter: brightness(0);
+	clip-path: polygon(0 0, 100% 0, 100% 99%, 0 91%);
+}
+
+.impact-code {
+	display: grid;
+	justify-items: start;
+	top: 4%;
+	left: 2%;
+	transform: rotate(-4deg);
+}
+
+.impact-code code {
+	font: 700 3cqw/1.35 var(--folio-font);
+	color: var(--paper);
+	background: var(--pitch-black);
+	padding: .16em .55em;
+}
+
+.impact-code code + code {
+	margin-left: 1.25em;
+	transform: rotate(6deg);
+	background: var(--paper);
+	color: var(--pitch-black);
+}
+
+[data-scene="projects"] .impact-spark {
+	right: 6%;
+	top: 6%;
+	width: 19%;
+}
+
+/* La luna reúne la primera silueta con las demás. */
+[data-scene="friendship"] .impact-print {
+	inset: 14% 10% 9%;
+	border-radius: 50%;
+	background: radial-gradient(var(--paper) 1px, transparent 1.4px) 0 0 / 6px 6px;
+	transform: rotate(-12deg);
+}
+
+[data-scene="friendship"] .impact-back img {
+	width: 82%;
+	left: 9%;
+	top: -4%;
+	clip-path: circle(38% at 50% 49%);
+}
+
+[data-scene="friendship"] .impact-accent {
+	inset: 48% 2% 4%;
+	background-color: var(--print-red);
+	transform: rotate(-5deg);
+}
+
+[data-scene="friendship"] .impact-front {
+	inset: 0 0 1%;
+	clip-path: polygon(0 0, 100% 0, 99% 91%, 63% 93%, 44% 98%, 1% 94%);
+}
+
+[data-scene="friendship"] .impact-front img {
+	--cutout: url("/2026/impact/friends.svg");
+	width: 148%;
+	left: -20%;
+	bottom: 0;
+	filter: grayscale(1) brightness(1.65) contrast(1.3);
+}
+
+[data-scene="friendship"] .impact-art::before,
+[data-scene="friendship"] .impact-art::after {
+	content: "";
+	position: absolute;
+	aspect-ratio: 1;
+	background: var(--paper);
+	clip-path: var(--star);
+}
+
+[data-scene="friendship"] .impact-art::before {
+	width: 11%;
+	top: 8%;
+	left: 13%;
+}
+
+[data-scene="friendship"] .impact-art::after {
+	width: 7%;
+	top: 22%;
+	left: 4%;
+}
+
+[data-scene="friendship"] .impact-spark {
+	width: 19%;
+	top: 7%;
+	right: 5%;
+	background: var(--impact-red);
+}
+
+.impact-footer {
+	padding: 0;
+}
+
+.impact-footer details {
+	border-top: 1px solid #f6efdc55;
+	font-size: .95rem;
+}
+
+.impact-footer summary {
+	width: fit-content;
+	padding-block: 1rem;
+	cursor: pointer;
+}
+
+.impact-footer a {
+	color: inherit;
+	text-underline-offset: .22em;
+}
+
+.impact-footer ul {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.5rem 3rem;
+	list-style: none;
+	padding: 0;
+	margin-block: 1.5rem;
+	line-height: 1.7;
+}
+
+.impact-footer strong {
+	display: block;
+}
+
+@media (max-width: 70rem) {
+	.impact-footer ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 36rem) {
+	.impact-footer ul { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 48rem), (max-width: 56rem) and (orientation: portrait) {
+	.impact-story {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5rem;
+	}
+
+	.impact-art {
+		max-width: min(33svh, 30rem);
+	}
+
+	.impact-copy, .impact-scene:nth-child(even) .impact-copy {
+		grid-area: auto;
+		justify-self: center;
+		width: 100%;
+		max-width: 32rem;
+	}
+
+	.impact-copy h3 {
+		font-size: clamp(2.5rem, min(14vw, 6.5svh), 5rem);
+	}
+
+	.impact-quote figcaption {
+		font-size: .8rem;
+	}
+
+	.impact-label {
+		font-size: .75rem;
+	}
+}
+
+
+@media (max-aspect-ratio: 4/5) {
+	.impact-quote strong {
+		display: block;
+		width: fit-content;
+		margin: .05em auto .1em;
+		font-size: 1.85em;
+	}
+}
+
+@media (max-width: 56rem) {
+	.impact-story { gap: 1rem; padding-block: 1rem; }
+	.impact-copy .impact-takeaway {
+		margin-top: .7em;
+		font-size: clamp(1.1rem, 2.15svh, 1.45rem);
+	}
+}
+
+@media (max-height: 42rem) {
+	.impact-art { max-width: 25svh; }
+	.impact-copy h3 { font-size: clamp(2rem, 5.5svh, 3rem); }
+	.impact-copy .impact-experience { line-height: 1.4; }
+	.impact-copy .impact-takeaway { font-size: 1.05rem; line-height: 1.25; }
+	.impact-footer summary { padding-block: .6rem; }
+}
+
+@media (min-width: 40rem) and (max-height: 32rem) {
+	.impact-art { max-width: 60svh; }
+	.impact-story { padding-block: .75rem; }
+	.impact-copy .impact-experience { font-size: .9375rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-intro="playing"] .impact-beat,
+	[data-intro="playing"] .impact-quote figcaption {
+		animation: impact-hit var(--half-beat) steps(3, end) backwards;
+	}
+
+	[data-intro="playing"] span span.impact-beat {
+		animation-delay: var(--beat);
+	}
+
+	[data-intro="playing"] strong.impact-beat,
+	[data-intro="playing"] .impact-quote figcaption {
+		animation-delay: calc(2 * var(--beat));
+	}
+
+	[data-intro="playing"] .impact-quote path {
+		stroke-dasharray: 1;
+		animation: impact-mark var(--half-beat) var(--ease-out) calc(2 * var(--beat) + var(--quarter-beat)) backwards;
+	}
+
+	@keyframes impact-hit {
+		from { opacity: 0; transform: translateY(.12em) scale(1.12); }
+		33% { opacity: 1; transform: translateY(-.02em) scale(1.05); }
+		to { opacity: 1; transform: none; }
+	}
+
+	@keyframes impact-mark {
+		from { stroke-dashoffset: 1; }
+		to { stroke-dashoffset: 0; }
+	}
+}

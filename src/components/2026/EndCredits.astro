@@ -1,0 +1,121 @@
+---
+import SceneNav from './SceneNav.astro';
+import ChapterIndexButton from './ChapterIndexButton.astro';
+import ScreenQuote from '../ScreenQuote.astro';
+import type { ImageMetadata } from 'astro';
+import { getImage, Image } from 'astro:assets';
+import { endCredits } from '../../data/2026/credits';
+import { screenQuotes } from '../../data/screen-quotes';
+import '../../styles/2026/credits.css';
+
+const { message, dedication, friends } = endCredits.acknowledgments;
+const photos = import.meta.glob<ImageMetadata>([
+	'../../assets/2026/friends/*.png',
+	'!../../assets/2026/friends/las muchachas.png',
+], {
+	eager: true,
+	import: 'default',
+});
+
+// Solo las imágenes incluidas en los agradecimientos llegan a la galería.
+const portraits = await Promise.all(friends.map(async friend => {
+	const source = typeof friend.file === 'string'
+		? photos[`../../assets/2026/friends/${friend.file}`]
+		: friend.file;
+	if (!source) throw new Error(`Falta el icono de ${friend.name}: ${friend.file}`);
+	const full = await getImage({ src: source, width: Math.min(800, source.width), format: 'webp', quality: 85 });
+	return { ...friend, source, full: full.src };
+}));
+---
+
+<section class="end-credits" id="end-credits" aria-labelledby="credits-title" lang="es" tabindex="-1">
+	<div class="scene-page credits-page">
+		<div class="credits-acknowledgments">
+			<header class="credits-thanks">
+				<ChapterIndexButton number="06" />
+				<h2 id="credits-title">Agradecimientos</h2>
+				<p>{message} {dedication}</p>
+				<ScreenQuote quote={screenQuotes.credits} />
+				<a class="skip-portraits" href="#proximamente">Saltar los retratos e ir a 2027</a>
+			</header>
+
+			<ul class="credits-portraits" role="list" aria-label="Agradecimientos">
+				{portraits.map(({ name, source, position, zoom, full }) => (
+					<li>
+						<a href={full} aria-label={`Ampliar el retrato de ${name}`}>
+							<div class="credit-frame">
+								<Image
+									src={source}
+									alt=""
+									width={160}
+									widths={[160, 320]}
+									sizes="(max-width: 36rem) 22vw, (max-width: 64rem) 15vw, 10vw"
+									format="webp"
+									loading="lazy"
+									decoding="async"
+									style={{ objectPosition: position, transformOrigin: position, scale: zoom }}
+								/>
+							</div>
+							<span>{name}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+		<SceneNav
+			label="Agradecimientos"
+			previous={{ id: 'impact-friendship', label: 'Amistades' }}
+			next={{ id: 'proximamente', label: 'Ver 2027' }}
+			total={2}
+		/>
+	</div>
+
+	<dialog class="credits-viewer" aria-labelledby="credit-name">
+		<button type="button" class="credit-close" aria-label="Cerrar" autofocus>×</button>
+		<figure>
+			<img alt="" />
+			<figcaption aria-live="polite" aria-atomic="true">
+				<span id="credit-name"></span>
+				<span class="credit-count"></span>
+			</figcaption>
+		</figure>
+		<div class="credit-arrows">
+			<button type="button" aria-label="Retrato anterior">←</button>
+			<button type="button" aria-label="Retrato siguiente">→</button>
+		</div>
+	</dialog>
+
+	<section id="proximamente" class="after-credits scene-page" aria-labelledby="preview-title" tabindex="-1">
+		<div class="preview-poster">
+			<div class="preview-art" aria-hidden="true">
+				{endCredits.comingSoon.map(({ id }) => <span data-preview={id}></span>)}
+			</div>
+			<h3 id="preview-title">Rumbo a <span class="paper-cut">2027</span></h3>
+		</div>
+		<ul class="preview-events" role="list">
+			{endCredits.comingSoon.map(({ id, title, date, source }) => (
+				<li data-preview={id}>
+					<a href={source}>
+						<span>{title}</span>
+						<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+							<path d="M4 20 20 4M5 4h15v15"/>
+						</svg>
+					</a>
+					<p>{date}</p>
+					{id === 'spider-verse' && <ScreenQuote quote={screenQuotes.preview} />}
+				</li>
+			))}
+		</ul>
+		<SceneNav
+			label="Adelanto de 2027"
+			previous={{ id: 'end-credits', label: 'Créditos' }}
+			next={{ id: 'opening', label: 'Apertura' }}
+		>
+			<ChapterIndexButton number="06" showFolio={false} />
+		</SceneNav>
+	</section>
+</section>
+
+<script>
+	import '../../scripts/2026/credits';
+</script>

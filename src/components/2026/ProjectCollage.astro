@@ -1,0 +1,147 @@
+---
+import type { ProjectCollage } from '../../data/2026/year';
+import { Image } from 'astro:assets';
+
+interface Props {
+	date: string;
+	month: string;
+	year: number;
+	collage: ProjectCollage;
+}
+
+const { date, month, year, collage } = Astro.props;
+---
+
+<div class="project-collage">
+	<time datetime={date}>{month} <span class="paper-cut">{year}</span></time>
+	<Image
+		src={collage.image}
+		alt={collage.alt}
+		width={896}
+		widths={[360, 640, 896, 1200]}
+		sizes="(max-width: 40rem) and (max-height: 45rem) min(76vw, 27svh), (max-width: 48rem) min(76vw, 35svh), min(39vw, 63svh, 44rem)"
+		format="webp"
+		quality={84}
+		loading="eager"
+		fetchpriority="low"
+		decoding="async"
+	/>
+
+	<div class="clippings" aria-hidden="true">
+		{collage.code.map((line) => <code>{line}</code>)}
+	</div>
+	<span class="paper-cut stamp" aria-hidden="true">{collage.stamp}</span>
+
+	<svg aria-hidden="true" viewBox="0 0 100 75" fill="currentColor">
+		<path d="M8 22 10 31 17 27 13 34 24 36 13 37 17 44 10 40 8 51 7 40 0 45 4 37 -4 36 4 34 0 27 7 31Z" />
+		<path d="M83 30 87 19 90 20 85 31ZM88 33 98 25 99 28 89 35ZM90 37 99 37 98 40 90 39Z" />
+	</svg>
+</div>
+
+<style>
+	/* All the paper pieces scale with the width of the print, including in one column. */
+	.project-collage {
+		--gold: #ffca47;
+		position: relative;
+		isolation: isolate;
+		container-type: inline-size;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+	}
+
+	.project-collage::before {
+		content: '';
+		position: absolute;
+		inset: 1% 1% 5% 0;
+		background: radial-gradient(#09271c 1px, transparent 1.4px) 0 0 / 5px 5px, var(--print-green);
+		mask: var(--paper-edge) center / 100% 100%;
+		transform: rotate(-2deg);
+	}
+
+	time {
+		position: absolute;
+		top: 5%;
+		left: 6%;
+		display: flex;
+		align-items: center;
+		gap: .12em;
+		color: var(--paper);
+		font: 800 18.5cqi/.9 var(--display-font);
+		text-transform: uppercase;
+		letter-spacing: -.035em;
+		transform: rotate(-3deg);
+	}
+
+	time .paper-cut {
+		--cut-color: var(--gold);
+		font-size: .4em;
+		transform: rotate(8deg);
+	}
+
+	img {
+		position: absolute;
+		bottom: 4%;
+		left: 10%;
+		width: 84%;
+		height: auto;
+		transform: rotate(2deg);
+	}
+
+	svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		color: var(--gold);
+		overflow: visible;
+	}
+
+	.clippings {
+		position: absolute;
+		bottom: 4%;
+		left: 0;
+		display: grid;
+		justify-items: start;
+		transform: rotate(3deg);
+	}
+
+	code {
+		font: 700 min(3.35cqi, 1.2rem)/1.4 var(--folio-font);
+		background: var(--pitch-black);
+		color: var(--paper);
+		padding: .2em .65em;
+		white-space: nowrap;
+	}
+
+	code + code {
+		margin-left: .65em;
+		transform: rotate(-4deg);
+		color: var(--pitch-black);
+		background: var(--gold);
+	}
+
+	.stamp {
+		--cut-color: #c6281f;
+		position: absolute;
+		right: -2%;
+		bottom: 3%;
+		padding: .09em .3em .2em;
+		color: var(--paper);
+		font-size: 11cqi;
+		text-transform: uppercase;
+		transform: rotate(-8deg);
+		transform-origin: 80% 50%;
+	}
+
+	/* Land the stamp as the incoming chapter opens to full width. */
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html[data-chapter-transition="first-memory"]) .stamp {
+			animation: approve var(--quarter-beat) var(--ease-out) var(--half-beat) backwards;
+		}
+
+		@keyframes approve {
+			from { opacity: 0; scale: 1.2; }
+			55% { opacity: 1; scale: .94; }
+			to { scale: 1; }
+		}
+	}
+</style>

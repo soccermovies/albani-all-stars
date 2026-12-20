@@ -1,0 +1,189 @@
+---
+import type { GraduationCollage } from '../../data/2026/year';
+
+interface Props {
+	date: string;
+	month: string;
+	year: number;
+	collage: GraduationCollage;
+}
+
+const { date, month, year, collage } = Astro.props;
+---
+
+<div class="graduation">
+	<div class="disc" aria-hidden="true"></div>
+	<time datetime={date}>
+		<span class="paper-cut month">{month}</span>
+		<span class="seal">
+			<svg aria-hidden="true" viewBox="0 0 80 42" fill="currentColor">
+				<path d="M1 15 40 1 79 15 40 29ZM19 25 40 33 61 25V36Q40 48 19 36Z" />
+				<path d="M8 17V33" stroke="currentColor" stroke-width="3" />
+				<circle cx="8" cy="35" r="3.5" />
+			</svg>
+			{year}
+		</span>
+	</time>
+	<div class="cutout">
+		<div class="newsprint">
+			<img src={collage.image} alt={collage.alt} width="1440" height="810" loading="lazy" decoding="async" />
+		</div>
+	</div>
+	<div class="ribbon" data-moment-stamp aria-hidden="true"><span>{collage.stamp}</span></div>
+</div>
+
+<style>
+	.graduation {
+		--gold: #ffcc52;
+		--navy: #10225a;
+		position: relative;
+		isolation: isolate;
+		container-type: inline-size;
+		aspect-ratio: 100 / 79;
+		text-transform: uppercase;
+	}
+
+	.disc {
+		position: absolute;
+		left: 10%;
+		top: 3%;
+		width: 80%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background:
+			radial-gradient(#08195180 1px, transparent 1.4px) 0 0 / 4px 4px,
+			repeating-conic-gradient(from 6deg, var(--navy) 0deg 8deg, var(--print-blue) 8deg 16deg);
+		outline: .45cqi solid var(--navy);
+		outline-offset: .8cqi;
+		clip-path: inset(-3% -3% 21%);
+	}
+
+	.month {
+		--cut-color: var(--gold);
+		position: absolute;
+		top: 3%;
+		left: 1%;
+		font-size: 15cqi;
+		line-height: .92;
+		color: var(--navy);
+		padding: .07em .35em .22em;
+		transform: rotate(-9deg);
+	}
+
+	.seal {
+		position: absolute;
+		display: grid;
+		justify-items: center;
+		align-content: center;
+		top: 4%;
+		right: 5%;
+		width: 23%;
+		aspect-ratio: 1;
+		color: var(--navy);
+		font: 800 7cqi/1 var(--display-font);
+		transform: rotate(10deg);
+	}
+
+	.seal::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: 50%;
+		background: var(--grain) var(--gold);
+		background-blend-mode: soft-light;
+		outline: .42cqi solid var(--navy);
+		outline-offset: -1.3cqi;
+		box-shadow: 0 0 0 .6cqi var(--paper);
+	}
+
+	.seal svg { width: 53%; }
+
+	.ribbon {
+		position: absolute;
+		inset: auto 7% 1%;
+		display: grid;
+		justify-items: center;
+		transform: rotate(-3deg);
+	}
+
+	.ribbon::before {
+		content: '';
+		position: absolute;
+		inset: 26% 0 -10%;
+		background: var(--gold);
+		clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+	}
+
+	.ribbon span {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: .42em;
+		padding: .04em .42em .17em;
+		background: var(--grain) var(--navy);
+		background-blend-mode: soft-light;
+		color: var(--paper);
+		font: 800 10cqi/1 var(--display-font);
+		letter-spacing: .015em;
+	}
+
+	.ribbon span::before,
+	.ribbon span::after {
+		content: '';
+		width: .52em;
+		aspect-ratio: 1;
+		margin-top: .14em;
+		background: var(--gold);
+		clip-path: var(--star);
+	}
+
+	.cutout {
+		position: absolute;
+		bottom: 14%;
+		left: 3%;
+		width: 94%;
+		transform: rotate(-1deg);
+		filter:
+			drop-shadow(0 -.65cqi 0 var(--paper))
+			drop-shadow(-.55cqi .35cqi 0 var(--paper))
+			drop-shadow(.65cqi .35cqi 0 var(--paper));
+	}
+
+	.newsprint {
+		position: relative;
+		mask: url('/2026/year/copa-mask.svg') center / 100% 100% no-repeat;
+	}
+
+	.newsprint img {
+		display: block;
+		width: 100%;
+		height: auto;
+		filter: grayscale(1) sepia(.32) contrast(1.22);
+	}
+
+	.newsprint::before,
+	.newsprint::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	/* Selective gold ink over the two medals in the original composition. */
+	.newsprint::before {
+		z-index: 1;
+		background:
+			radial-gradient(ellipse 1.95% 4.1% at 22.1% 84.2%, var(--gold) 80%, transparent),
+			radial-gradient(ellipse 1.9% 4.65% at 67.9% 91%, var(--gold) 80%, transparent);
+		mix-blend-mode: color;
+	}
+
+	.newsprint::after {
+		background:
+			radial-gradient(#130d09 16%, transparent 24%) 0 0 / 3px 3px,
+			var(--grain);
+		mix-blend-mode: multiply;
+		opacity: .33;
+	}
+</style>
+

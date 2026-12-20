@@ -1,0 +1,72 @@
+---
+import '../../styles/2026/chapter-index.css';
+
+const chapters = [
+	['opening', 'Apertura'],
+	['the-year', 'El año'],
+	['the-awards', 'Los premios'],
+	['the-archive', 'El archivo'],
+	['the-impact', 'Lo que me marcó'],
+	['end-credits', 'Agradecimientos'],
+];
+---
+
+<dialog id="chapter-index" aria-labelledby="chapter-index-title">
+	<header>
+		<h2 id="chapter-index-title">Índice</h2>
+		<button type="button" autofocus>Cerrar</button>
+	</header>
+	<nav aria-label="Capítulos de 2026">
+		<ol role="list">
+			{chapters.map(([id, label], index) => (
+				<li>
+					<a href={`#${id}`} data-chapter={`0${index + 1}`}>
+						<span aria-hidden="true">{`0${index + 1}`}</span>
+						<span>{label}</span>
+					</a>
+				</li>
+			))}
+		</ol>
+	</nav>
+</dialog>
+
+<script>
+	const dialog = document.querySelector<HTMLDialogElement>('#chapter-index');
+
+	if (dialog && typeof dialog.showModal === 'function') {
+		const links = dialog.querySelectorAll<HTMLAnchorElement>('a');
+		let opener: HTMLButtonElement | undefined;
+		let destination: HTMLElement | null = null;
+
+		document.querySelectorAll<HTMLButtonElement>('.chapter-index-trigger').forEach(button => {
+			button.hidden = false;
+			button.addEventListener('click', () => {
+				opener = button;
+				destination = null;
+				links.forEach(link => {
+					if (link.dataset.chapter === button.dataset.chapter) link.setAttribute('aria-current', 'location');
+					else link.removeAttribute('aria-current');
+				});
+				dialog.showModal();
+			});
+		});
+
+		links.forEach(link => link.addEventListener('click', event => {
+			if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+			destination = document.getElementById(link.hash.slice(1));
+			dialog.close();
+		}));
+
+		dialog.querySelector('button')?.addEventListener('click', () => dialog.close());
+		dialog.addEventListener('click', event => {
+			if (event.target === dialog) {
+				const rect = dialog.getBoundingClientRect();
+				if (event.clientX < rect.left || event.clientX > rect.right ||
+					event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+			}
+		});
+		dialog.addEventListener('close', () => {
+			(destination ?? opener)?.focus({ preventScroll: true });
+		});
+	}
+</script>

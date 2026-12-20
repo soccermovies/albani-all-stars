@@ -1,0 +1,121 @@
+.scene-page {
+	box-sizing: border-box;
+	min-height: 100svh;
+	padding: clamp(1.25rem, 4svh, 3rem) var(--gutter);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto 1fr auto;
+}
+
+@media (max-height: 45rem) {
+	.scene-page { padding-block: .9rem; }
+}
+
+.scene-nav {
+	--accent: var(--scene-accent, var(--paper));
+	--action-ink: var(--scene-ink, var(--pitch-black));
+	display: grid;
+	grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+	align-items: center;
+	border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	padding-top: clamp(.5rem, 1.75svh, 1.25rem);
+}
+
+.scene-nav a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(.5rem, 1vw, 1rem);
+	min-height: 48px;
+	width: fit-content;
+	color: inherit;
+	font: 800 clamp(1.125rem, 1.8vw, 1.875rem)/1 var(--display-font);
+	letter-spacing: -.01em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.scene-nav [rel="next"] {
+	justify-self: end;
+	padding-inline: .85em;
+	background: var(--accent);
+	color: var(--action-ink);
+}
+
+.scene-nav a:focus-visible {
+	outline-color: var(--accent);
+}
+
+.scene-progress {
+	display: flex;
+	gap: .3rem;
+}
+
+.scene-progress span {
+	width: clamp(.65rem, 2vw, 2rem);
+	height: .25rem;
+	background: currentColor;
+	opacity: .24;
+}
+
+.scene-progress .current {
+	background: var(--accent);
+	opacity: 1;
+}
+
+@media (max-width: 48rem) {
+	.scene-nav a { font-size: clamp(1rem, 4.3vw, 1.35rem); }
+	.scene-progress { gap: .2rem; }
+	.scene-progress span { width: .5rem; }
+}
+
+@media (max-height: 45rem) {
+	.scene-nav { padding-top: .5rem; }
+}
+
+@media (max-width: 24rem) {
+	.scene-nav {
+		grid-template-columns: auto auto;
+		justify-content: space-between;
+	}
+
+	.scene-progress { display: none; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.scene-nav a:hover {
+		text-decoration: underline;
+		text-underline-offset: .17em;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.scene-nav a {
+		transition: transform 150ms var(--ease-out);
+	}
+
+	.scene-nav a:active { transform: scale(.97); }
+
+	@supports (animation-timeline: view()) {
+		.memory-art, .memory-copy, [data-moment-stamp],
+		.awards-list, .cinema, .genre-tops, .archive-collection,
+		.impact-art, .impact-copy, .credits-acknowledgments, .preview-poster {
+			animation: scene-arrive linear backwards;
+			animation-timeline: view();
+			animation-range: entry 0% entry 60%;
+		}
+
+		[data-moment-stamp] {
+			animation-name: memory-stamp;
+			animation-range: entry 10% entry 90%;
+		}
+	}
+
+	@keyframes scene-arrive {
+		from { opacity: .45; translate: 0 2rem; }
+	}
+
+	@keyframes memory-stamp {
+		from { scale: 1.12; opacity: .2; }
+	}
+}

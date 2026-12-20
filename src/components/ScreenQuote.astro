@@ -1,0 +1,41 @@
+---
+import type { ScreenQuote } from '../data/screen-quotes';
+
+interface Props {
+	quote: ScreenQuote;
+}
+
+const { text, work, source } = Astro.props.quote;
+const punctuation = /[!?]$/.test(text) ? '' : '.';
+---
+
+<figure class="screen-quote">
+	<blockquote>«{text}»{punctuation}</blockquote>
+	<figcaption>
+		<cite><a href={source}>{work}</a></cite><span> · Versión libre</span>
+	</figcaption>
+</figure>
+
+<style>
+	.screen-quote {
+		margin: var(--quote-margin, .8rem 0 0);
+		max-width: var(--quote-width, 38ch);
+		color: inherit;
+	}
+
+	blockquote {
+		margin: 0;
+		font: italic var(--quote-size, clamp(1rem, 1.4vw, 1.2rem))/1.35 Georgia, serif;
+		text-wrap: pretty;
+	}
+
+	figcaption {
+		margin-top: .28rem;
+		font: .75rem/1.45 system-ui, sans-serif;
+	}
+
+	a {
+		color: inherit;
+		text-underline-offset: .16em;
+	}
+</style>

@@ -1,0 +1,320 @@
+---
+import type { Award } from '../../data/2026/awards';
+import AwardPrint from './AwardPrint.astro';
+import ScreenQuote from '../ScreenQuote.astro';
+
+interface Props {
+	award: Award;
+	index: number;
+}
+
+const { award, index } = Astro.props;
+const image = 'image' in award ? award.image : null;
+const favorite = 'favorite' in award;
+const stamp = favorite ? award.stamp : '¡Ganó!';
+---
+
+<li class="award" id={`award-${index}`} data-kind={favorite ? 'favorite' : 'winner'}>
+	<figure class="award-figure">
+		<div class="award-art">
+			<div class="award-panel">
+				<svg class="burst" aria-hidden="true" viewBox="0 0 600 360" preserveAspectRatio="none">
+					<path fill="currentColor" d="M0 0H72L284 167 139 0H160L295 174 244 0H265L301 166 381 0H450L310 169 556 0H600V25L331 163 600 64V73L342 165 600 119V165L334 177 600 185V200L339 185 600 249V271L332 191 600 321V360H571L324 198 478 360H429L311 199 346 360H331L303 194 243 360H189L293 195 94 360H42L276 202 0 333V304L265 201 0 258V211L267 187 0 179V165L262 176 0 117V88L270 167 0 42Z" />
+					<path fill="var(--award-ink)" d="M0 7 131 109 0 28ZM0 129 160 164 0 142ZM0 247 123 221 0 261ZM600 15 454 109 600 37ZM600 57 514 98 600 67ZM600 213 435 190 600 226ZM600 347 474 269 600 331Z" />
+				</svg>
+				{'image' in award ? (
+					<img src={`/2026/awards/${award.image.file}`} alt={award.image.alt} loading="lazy" decoding="async" />
+				) : (
+					<AwardPrint art={award.art} />
+				)}
+				<span class="award-halftone" aria-hidden="true"></span>
+				<svg class="glint" aria-hidden="true" viewBox="0 0 90 100" fill="var(--paper)" stroke="var(--award-ink)" stroke-width="3">
+					<path d="M54 5Q55 42 86 43 55 50 52 88 50 50 22 46 51 42 54 5Z"/>
+					<path d="M16 59Q17 73 30 75 18 79 16 94 15 79 3 77 14 74 16 59Z"/>
+				</svg>
+			</div>
+			<span class="award-stamp" data-side={image?.stampSide} aria-hidden="true">{stamp}</span>
+		</div>
+		{image && <figcaption>
+			<a href={image.source}>{image.credit}</a>
+			{image.license && <> · <a href={image.license}>CC BY 4.0</a></>}
+		</figcaption>}
+	</figure>
+
+	<div class="award-result">
+		<h3>{award.category}</h3>
+		<p class="award-winner"><strong>{favorite ? award.favorite : award.winner}</strong></p>
+		{award.reason && <p class="award-reason">{award.reason}</p>}
+		{award.quote && <ScreenQuote quote={award.quote} />}
+		{'nominees' in award && award.nominees.length > 0 && <div class="award-nominees">
+			<p>También compitieron</p>
+			<ul role="list">
+				{award.nominees.map((nominee) => <li>{nominee}</li>)}
+			</ul>
+		</div>}
+	</div>
+</li>
+
+<style>
+	.award {
+		display: grid;
+		grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+		align-items: center;
+		gap: 1.25rem 5vw;
+		padding-block: clamp(1rem, 3svh, 2.5rem);
+	}
+
+	.award[hidden] { display: none; }
+	figure, h3, p, ul { margin: 0; }
+
+	.award-art {
+		position: relative;
+		isolation: isolate;
+		container-type: inline-size;
+		height: clamp(12rem, min(32vw, 46svh), 35rem);
+	}
+
+	/* The ink backing stays still as the printed layers are revealed. */
+	.award-art::before,
+	.award-art::after,
+	.burst {
+		content: '';
+		position: absolute;
+		inset: 5% 1%;
+		width: 98%;
+		height: 90%;
+		clip-path: polygon(1% 4%, 100% 0, 97% 100%, 0 95%);
+	}
+
+	.award-art::before {
+		background: var(--paper);
+		transform: rotate(2deg);
+	}
+
+	.award-art::after {
+		background: var(--award-ink);
+		transform: translate(.6%, 2%) scale(1.018);
+	}
+
+	.award-panel {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+
+	.burst {
+		color: #f29123;
+		background: var(--award-gold);
+	}
+
+	img {
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		box-sizing: border-box;
+		max-width: 88%;
+		max-height: 100%;
+		background: var(--paper);
+		border: max(3px, .85cqi) solid var(--paper);
+		outline: max(2px, .52cqi) solid var(--award-ink);
+		box-shadow: -1.45cqi .9cqi #ff3564, 1.25cqi -.8cqi #46e5ec;
+		transform: rotate(-3deg);
+	}
+
+	.award-halftone {
+		position: absolute;
+		inset: 5% 1%;
+		clip-path: polygon(1% 4%, 100% 0, 97% 100%, 0 95%);
+		background: radial-gradient(var(--award-ink) 1px, transparent 1.45px) 0 0 / 5px 5px;
+		mask-image: linear-gradient(105deg, black, #0002 33% 67%, black);
+		opacity: .56;
+	}
+
+	.glint {
+		position: absolute;
+		top: -2%;
+		right: 1%;
+		width: 14%;
+		transform: rotate(9deg);
+	}
+
+	.award-stamp {
+		position: absolute;
+		z-index: 2;
+		left: 1%;
+		bottom: 6%;
+		padding: .04em .32em .19em;
+		font: 800 9cqi/.95 var(--display-font);
+		letter-spacing: -.025em;
+		text-transform: uppercase;
+		background: #c92124;
+		border: .07em solid var(--award-ink);
+		box-shadow: -.09em .09em var(--award-ink);
+		transform: rotate(-10deg) skew(-7deg);
+		text-shadow: .035em .04em var(--award-ink);
+	}
+
+	.award-stamp[data-side="right"] {
+		left: auto;
+		right: 1%;
+		transform: rotate(6deg) skew(-7deg);
+	}
+
+	[data-kind="favorite"] .award-stamp {
+		font-size: 6.8cqi;
+	}
+
+	figcaption {
+		margin-top: 1.1rem;
+		font-size: .75rem;
+		line-height: 1.4;
+	}
+
+	a {
+		color: inherit;
+		text-underline-offset: .2em;
+	}
+
+	h3, .award-nominees p {
+		color: var(--award-gold);
+		font: 700 clamp(.875rem, 1.2vw, 1.1rem)/1.4 var(--folio-font);
+		letter-spacing: .07em;
+		text-transform: uppercase;
+	}
+
+	.award-winner {
+		margin-block: .4rem .9rem;
+		font: 800 clamp(3rem, min(6.3vw, 9.5svh), 7.5rem)/.91 var(--display-font);
+		letter-spacing: -.025em;
+		text-transform: uppercase;
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+		transform: skew(-5deg);
+		text-shadow: .036em .04em var(--award-ink), .056em .06em #ff3564;
+	}
+
+	strong { font-weight: inherit; }
+
+	.award-reason {
+		max-width: 42ch;
+		line-height: 1.5;
+		font-size: clamp(1rem, 1.3vw, 1.25rem);
+	}
+
+	.award-nominees {
+		margin-top: clamp(1.2rem, 3.5svh, 2.5rem);
+		padding-top: .85rem;
+		border-top: 1px solid #f6efdc70;
+	}
+
+	.award-nominees p { font-size: .82rem; }
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .25rem 1.25rem;
+		padding: .38rem 0 0;
+		list-style: none;
+		line-height: 1.45;
+	}
+
+	li li {
+		display: flex;
+		align-items: center;
+		gap: .45rem;
+	}
+
+	li li::before {
+		content: '';
+		width: .8em;
+		aspect-ratio: 1;
+		background: var(--award-gold);
+		clip-path: var(--star);
+	}
+
+	@media (max-width: 48rem), (orientation: portrait) and (max-width: 64rem) {
+		.award { grid-template-columns: 1fr; }
+		.award-art { height: min(55vw, 28svh, 25rem); }
+		.award-winner { font-size: clamp(2rem, min(11vw, 6svh), 4rem); }
+		figcaption { margin-top: max(.85rem, 3vw); }
+		ul { font-size: .91rem; }
+	}
+
+	@media (min-width: 34rem) and (max-height: 30rem) and (orientation: landscape) {
+		.award {
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+			padding-top: 1.15rem;
+		}
+		.award-art { height: 45svh; }
+		.award-winner { font-size: 5.7vw; }
+		.award-reason, ul { font-size: .875rem; }
+		.award-nominees { margin-top: .75rem; padding-top: .5rem; }
+	}
+
+	@media (max-height: 46rem), (max-width: 48rem) {
+		.award { row-gap: .85rem; padding-block: 1rem; }
+		.award-nominees { margin-top: .75rem; padding-top: .5rem; }
+		.award-winner { margin-block: .25rem .6rem; }
+		figcaption { margin-top: .65rem; }
+	}
+
+	@media (max-height: 38rem) {
+		.award { padding-block: .65rem; gap: .5rem 4vw; }
+		.award-art { height: 24svh; }
+		.award-reason, ul { font-size: .9rem; line-height: 1.35; }
+	}
+
+	@media (orientation: landscape) and (max-height: 30rem) {
+		.award-art { height: 35svh; }
+		.award-winner { font-size: 4.4vw; }
+		.award-nominees { margin-top: .4rem; padding-top: .35rem; }
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* A single beat: three strips, an opening frame, the name and the stamp. */
+		[data-reveal] .award-panel {
+			animation: award-frame var(--beat) step-end;
+		}
+
+		[data-reveal] .award-halftone {
+			animation: award-ink var(--half-beat) steps(3, end) var(--quarter-beat) backwards;
+		}
+
+		[data-reveal] .award-winner {
+			animation: award-name var(--quarter-beat) var(--ease-out) var(--half-beat) backwards;
+		}
+
+		[data-reveal] .award-stamp {
+			animation: award-stamp var(--quarter-beat) var(--ease-out) calc(var(--beat) * .75) backwards;
+		}
+
+		[data-reveal="queued"] :is(.award-panel, .award-halftone, .award-winner, .award-stamp) {
+			animation-play-state: paused;
+		}
+
+		@keyframes award-frame {
+			0% { clip-path: inset(8% 4% 65%); }
+			12.5% { clip-path: inset(36% 4% 36%); }
+			25% { clip-path: inset(65% 4% 8%); }
+			37.5% { clip-path: inset(13% 18%); scale: .88; }
+			50% { clip-path: inset(4% 7%); scale: .96; }
+			62.5%, 100% { clip-path: none; scale: 1; }
+		}
+
+		@keyframes award-ink {
+			from { opacity: 1; mask-image: none; }
+			to { opacity: .56; }
+		}
+
+		@keyframes award-name {
+			from { clip-path: inset(0 100% 0 0); translate: -.12em 0; }
+			to { clip-path: inset(-10%); translate: 0 0; }
+		}
+
+		@keyframes award-stamp {
+			from { opacity: 0; scale: 1.24; }
+			55% { opacity: 1; scale: .94; }
+			to { scale: 1; }
+		}
+	}
+</style>
