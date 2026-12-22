@@ -98,7 +98,7 @@ export const archiveCollections: ArchiveCollection[] = [
     entries: [
       { title: "Pluribus", image: "/2026/awards/pluribus.webp", note: "Me identifiqué con Carol y Zosia se convirtió en mi personaje del año." },
       { title: "Bridgerton", image: "/2026/archive/bridgerton.webp" },
-      { title: "Enemies with Benefits", image: "/2026/archive/enemies.webp" },
+      { title: "Enemies with Benefits", image: "/2026/archive/enemies.png" },
     ],
     groups: [
       {

@@ -66,7 +66,7 @@ export const awards: Award[] = [
     },
     nominees: [
       { name: "Anya Taylor-Joy", thumbnail: "anya", detail: "Dune: Part Three" },
-      { name: "Cynthia Erivo", thumbnail: "cynthia", detail: "Wicked: Por siempre" },
+      { name: "Florence Pugh", thumbnail: "florence", detail: "Dune: Part Three" },
     ],
   },
   {
@@ -91,7 +91,7 @@ export const awards: Award[] = [
     winner: "Zosia (Pluribus)",
     nominees: [
       { name: "Lal", thumbnail: "lal", detail: "Lallalin" },
-      { name: "Elise", thumbnail: "elise", detail: "The Body" },
+      { name: "Carol sturka", thumbnail: "Carol_Sturka", detail: "Pluribus" },
     ],
     reason: "Zosia fue el personaje que más me llamó la atención por su cercanía, su misterio y la forma en que acompaña a Carol.",
     image: {
@@ -163,6 +163,7 @@ export const awards: Award[] = [
     stamp: "Favorito",
     nominees: [
       { name: "Iron Man", thumbnail: "iron" },
+      { name: "Coyote", thumbnail: "Coyote" },
     ],
     reason: "Elphaba fue mi personaje favorito por su fuerza, su transformación y la valentía con la que enfrenta las consecuencias de sus decisiones.",
     image: {
@@ -178,8 +179,8 @@ export const awards: Award[] = [
     favorite: "Chelsea femenino",
     stamp: "Favorito",
     nominees: [
-      { name: "Barcelona femenino", thumbnail: "barcelona", place: 2 },
-      { name: "Real Madrid femenino", thumbnail: "madrid", place: 3 },
+      { name: "Barcelona femenino", thumbnail: "barcelona"},
+      { name: "Real Madrid femenino", thumbnail: "madrid" },
     ],
     image: {
       file: "chelsea.webp",
@@ -194,7 +195,7 @@ export const awards: Award[] = [
     favorite: "Alessia Russo",
     stamp: "Favorita",
     nominees: [
-      { name: "Caroline Graham Hansen", thumbnail: "hansen" },
+      { name: "Caroline Graham Hansen", thumbnail: "hansen", detail: "Barcelona"},
       { name: "Ellie Carpenter", thumbnail: "carpenter", detail: "Chelsea" },
     ],
     image: {
@@ -214,8 +215,8 @@ export const awards: Award[] = [
       url: "https://www.youtube.com/watch?v=IBIS0ZvH2Cw",
     },
     nominees: [
-      { ...mbappe, place: 2 },
-      { ...bellingham, place: 3 },
+      { ...mbappe,  },
+      { ...bellingham, },
     ],
     image: {
       file: "guler.webp",
