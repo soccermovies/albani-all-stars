@@ -7,10 +7,17 @@ function topFive<T>(ordered: T[], score: (item: T) => number) {
 
 const rated = films.filter((film): film is Film & { rating: number } => film.rating !== null);
 const ascending = rated.sort((a, b) => a.rating - b.rating);
+const animatedIds = ['tt1756855', 'tt26443616', 'tt29781139'];
+const animated = animatedIds.map(id => {
+  const film = rated.find(item => item.id === id);
+  if (!film) throw new Error(`Película animada no encontrada en el diario: ${id}`);
+  return film;
+});
 
 export const filmTops = [
   { title: 'Mejor valoradas', items: topFive([...ascending].reverse(), film => film.rating) },
   { title: 'Peor valoradas', items: topFive(ascending, film => film.rating) },
+  { title: 'Animadas', items: animated },
 ];
 
 const genres = new Set(films.flatMap(film => film.genres));

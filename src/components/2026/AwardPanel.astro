@@ -12,6 +12,8 @@ const { award, index } = Astro.props;
 const image = 'image' in award ? award.image : null;
 const favorite = 'favorite' in award;
 const stamp = favorite ? award.stamp : '¡Ganó!';
+const otherOptions = 'otherOptions' in award ? award.otherOptions : null;
+const video = 'video' in award ? award.video : null;
 ---
 
 <li class="award" id={`award-${index}`} data-kind={favorite ? 'favorite' : 'winner'}>
@@ -45,7 +47,16 @@ const stamp = favorite ? award.stamp : '¡Ganó!';
 		<h3>{award.category}</h3>
 		<p class="award-winner"><strong>{favorite ? award.favorite : award.winner}</strong></p>
 		{award.reason && <p class="award-reason">{award.reason}</p>}
+		{video && <p class="award-video">
+			<a href={video.url} target="_blank" rel="noopener noreferrer">{video.label}</a>
+		</p>}
 		{award.quote && <ScreenQuote quote={award.quote} />}
+		{otherOptions && otherOptions.length > 0 && <div class="award-nominees">
+			<p>Otras opciones</p>
+			<ul role="list">
+				{otherOptions.map((option) => <li>{option}</li>)}
+			</ul>
+		</div>}
 		{'nominees' in award && award.nominees.length > 0 && <div class="award-nominees">
 			<p>También compitieron</p>
 			<ul role="list">
@@ -199,6 +210,11 @@ const stamp = favorite ? award.stamp : '¡Ganó!';
 		max-width: 42ch;
 		line-height: 1.5;
 		font-size: clamp(1rem, 1.3vw, 1.25rem);
+	}
+
+	.award-video {
+		margin-top: .9rem;
+		font-weight: 700;
 	}
 
 	.award-nominees {

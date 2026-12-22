@@ -42,14 +42,7 @@ const memories = [
 					return (
 						<li id={id} class="year-moment scene-page" data-memory={moment?.collage?.kind ?? id} tabindex="-1">
 							<header class="year-header">
-								{index === 0 ? (
-									<h2 id="year-title">El año</h2>
-								) : (
-									<span class="year-heading" aria-hidden="true">El año</span>
-								)}
-								{index === 0 && (
-									<p>El cierre de mi carrera, mi primer trabajo en análisis de datos y la emoción de seguir a la Vinotinto.</p>
-								)}
+								{index === 0 && <h2 id="year-title">El año</h2>}
 								<ChapterIndexButton number="02" />
 							</header>
 
@@ -131,14 +124,46 @@ const memories = [
 								<img class="archive-still" src={collection.image} alt="" loading="lazy" />
 							)}
 						</div>
-						<ul class="archive-entries" role="list">
-							{collection.entries.map((entry) => (
-								<li>
-									<h4>{entry.title}</h4>
-									{entry.note && <p>{entry.note}</p>}
-								</li>
-							))}
-						</ul>
+						{collection.groups ? (
+							<div class="archive-groups">
+								{collection.groups.map((group, groupIndex) => (
+									<section class="archive-group" aria-labelledby={`${collection.id}-group-${groupIndex}`}>
+										<h4 id={`${collection.id}-group-${groupIndex}`}>{group.title}</h4>
+										{group.ranked === false ? (
+											<ul class="archive-entries music-artists" role="list">
+												{group.entries.map((entry) => (
+													<li>
+														<h5>{entry.title}</h5>
+														{entry.note && <p>{entry.note}</p>}
+													</li>
+												))}
+											</ul>
+										) : (
+											<ol class="archive-entries" role="list">
+												{group.entries.map((entry, entryIndex) => (
+													<li>
+														<span class="music-rank" aria-hidden="true">{String(entryIndex + 1).padStart(2, '0')}</span>
+														<div>
+															<h5>{entry.title}</h5>
+															{entry.note && <p>{entry.note}</p>}
+														</div>
+													</li>
+												))}
+											</ol>
+										)}
+									</section>
+								))}
+							</div>
+						) : (
+							<ul class="archive-entries" role="list">
+								{collection.entries?.map((entry) => (
+									<li>
+										<h4>{entry.title}</h4>
+										{entry.note && <p>{entry.note}</p>}
+									</li>
+								))}
+							</ul>
+						)}
 					</div>
 				</ArchiveScene>
 			))}

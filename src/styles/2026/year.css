@@ -36,19 +36,11 @@
 	gap: 1rem 4vw;
 }
 
-.year-header :is(h2, .year-heading) {
+.year-header h2 {
 	color: var(--scene-accent);
 	font-size: clamp(3.25rem, min(8vw, 13svh), 9rem);
 	letter-spacing: -.035em;
 	white-space: nowrap;
-}
-
-.year-header p {
-	max-width: 48ch;
-	margin: 0;
-	font-size: clamp(.9375rem, 1.2vw, 1.125rem);
-	line-height: 1.45;
-	text-wrap: balance;
 }
 
 .memory-body {
@@ -99,12 +91,6 @@
 		flex-wrap: wrap;
 	}
 
-	.year-header p {
-		order: 1;
-		flex-basis: 100%;
-		max-width: none;
-	}
-
 	.memory-body {
 		grid-template-columns: minmax(0, 1fr);
 		align-content: center;
@@ -135,22 +121,18 @@
 @media (max-height: 45rem) {
 	.year-moment { padding-block: 1rem; }
 	.year-header { gap: .5rem 3vw; }
-	.year-header p { font-size: .9375rem; line-height: 1.35; }
 	.memory-body { padding-block: 1rem; gap: 1rem 5vw; }
 	.memory-copy p { margin-top: .65rem; line-height: 1.4; }
 }
 
 @media (width < 40rem) and (max-height: 45rem) {
 	.year-moment { padding-block: .75rem; }
-	.year-header :is(h2, .year-heading) { font-size: 2.75rem; }
 	.year-moment:first-child .memory-art { max-width: 32svh; }
 	.memory-copy h3 { font-size: clamp(1.75rem, 8.8vw, 2.25rem); }
 }
 
 @media (min-width: 40rem) and (max-height: 33rem) {
 	.year-moment { padding-block: .65rem; }
-	.year-header :is(h2, .year-heading) { font-size: 2.5rem; }
-	.year-header p { font-size: .875rem; }
 	.memory-art { max-width: 68svh; }
 	.memory-copy h3 { font-size: clamp(1.85rem, 4vw, 2.5rem); }
 	.memory-copy p { font-size: .9375rem; }

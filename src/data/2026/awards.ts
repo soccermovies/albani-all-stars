@@ -13,7 +13,7 @@ export type FavoriteArt =
   | { kind: 'wicked' }
   | {
       kind: 'shirt';
-      team: 'chelsea' | 'arsenal' | 'madrid' | 'england';
+      team: 'chelsea' | 'arsenal' | 'madrid' | 'england' | 'spain';
       lettering: string;
       number?: number;
     };
@@ -27,7 +27,14 @@ export type Award = {
 } & (
   | { winner: string; nominees: string[]; image: AwardImage }
   | { winner: string; art: { kind: 'quote' } }
-  | { favorite: string; stamp: 'Favorito' | 'Favorita'; art: FavoriteArt }
+  | {
+      favorite: string;
+      stamp: 'Favorito' | 'Favorita';
+      art: FavoriteArt;
+      reason?: string;
+      otherOptions?: string[];
+      video?: { label: string; url: string };
+    }
 );
 
 export const awards: Award[] = [
@@ -118,6 +125,7 @@ export const awards: Award[] = [
     label: "Wicked",
     favorite: "Elphaba",
     stamp: "Favorito",
+    otherOptions: ["Iron Man"],
     reason: "Elphaba fue mi personaje favorito por su fuerza, su transformación y la valentía con la que enfrenta las consecuencias de sus decisiones.",
     art: { kind: "wicked" },
   },
@@ -126,6 +134,7 @@ export const awards: Award[] = [
     label: "Equipo",
     favorite: "Chelsea femenino",
     stamp: "Favorito",
+    otherOptions: ["2.º — Barcelona femenino", "3.º — Real Madrid femenino"],
     art: { kind: "shirt", team: "chelsea", lettering: "Chelsea" },
   },
   {
@@ -133,6 +142,7 @@ export const awards: Award[] = [
     label: "Jugadora",
     favorite: "Alessia Russo",
     stamp: "Favorita",
+    otherOptions: ["Caroline Graham Hansen", "Ellie Carpenter (Chelsea)"],
     // https://www.arsenal.com/fixtures/women/players
     art: { kind: "shirt", team: "arsenal", lettering: "Russo", number: 23 },
   },
@@ -141,15 +151,20 @@ export const awards: Award[] = [
     label: "Real Madrid",
     favorite: "Arda Güler",
     stamp: "Favorito",
-    // https://www.realmadrid.com/es-ES/futbol/primer-equipo-masculino/plantilla/arda-guler/
+    reason: "Su gol contra el Bayern fue el mejor del año. Mbappé quedó segundo y Bellingham, tercero.",
+    video: {
+      label: "Ver el gol de Arda Güler contra el Bayern en YouTube",
+      url: "https://www.youtube.com/watch?v=IBIS0ZvH2Cw",
+    },
     art: { kind: "shirt", team: "madrid", lettering: "Güler", number: 15 },
   },
   {
     category: "Jugador favorito del Mundial 2026",
     label: "Mundial",
-    favorite: "Jude Bellingham",
+    favorite: "Pau Cubarsí",
     stamp: "Favorito",
-    // https://www.englandfootball.com/articles/2026/Jun/02/england-men-fifa-world-cup-2026-squad-numbers-revealed-20260206
-    art: { kind: "shirt", team: "england", lettering: "Bellingham", number: 10 },
+    reason: "Me gustó cómo jugó durante todo el torneo.",
+    otherOptions: ["Jude Bellingham", "Harry Kane", "Kylian Mbappé"],
+    art: { kind: "shirt", team: "spain", lettering: "Cubarsí" },
   },
 ];
