@@ -10,22 +10,50 @@ interface Props {
 const { label, previous, next, position = 0, total = 0 } = Astro.props;
 ---
 
-<nav class="scene-nav" aria-label={label}>
-	<a href={`#${previous.id}`} rel="prev">
-		<svg aria-hidden="true" width="18" height="20" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="2.5">
-			<path d="M11 23V3m-8 8 8-8 8 8" />
-		</svg>
-		{previous.label}
-	</a>
-	<slot>
-		<span class="scene-progress" aria-hidden="true">
-			{Array.from({ length: total }, (_, step) => <span class:list={{ current: position === step }} />)}
-		</span>
-	</slot>
-	<a href={`#${next.id}`} rel="next">
-		{next.label}
-		<svg aria-hidden="true" width="18" height="20" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="2.5">
-			<path d={next.id === 'opening' ? 'M11 23V3m-8 8 8-8 8 8' : 'M11 1v20m-8-8 8 8 8-8'} />
-		</svg>
-	</a>
-</nav>
+<div class="scene-nav-track">
+	<nav class="scene-nav" aria-label={label}>
+		<a href={`#${previous.id}`} rel="prev">
+			<svg aria-hidden="true" width="18" height="20" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="2.5">
+				<path d="M11 23V3m-8 8 8-8 8 8" />
+			</svg>
+			{previous.label}
+		</a>
+		<slot>
+			<span class="scene-progress" aria-hidden="true">
+				{Array.from({ length: total }, (_, step) => <span class:list={{ current: position === step }} />)}
+			</span>
+		</slot>
+		<a href={`#${next.id}`} rel="next">
+			{next.label}
+			<svg aria-hidden="true" width="18" height="20" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="2.5">
+				<path d={next.id === 'opening' ? 'M11 23V3m-8 8 8-8 8 8' : 'M11 1v20m-8-8 8 8 8-8'} />
+			</svg>
+		</a>
+	</nav>
+</div>
+
+<script>
+	// Solo se amplía el recorrido de la barra en escenas más altas que la ventana.
+	const heights = new Map<HTMLElement, number>();
+
+	function updateTrack(height: number, track: HTMLElement) {
+		const extra = Math.round(height - window.innerHeight);
+		if (extra > 0) track.style.setProperty('--scene-overflow', String(extra));
+		else track.style.removeProperty('--scene-overflow');
+	}
+
+	const observer = new ResizeObserver(entries => {
+		for (const { target, borderBoxSize } of entries) {
+			const track = target.querySelector<HTMLElement>('.scene-nav-track');
+			if (!track) continue;
+			const height = borderBoxSize[0].blockSize;
+			heights.set(track, height);
+			updateTrack(height, track);
+		}
+	});
+	document.querySelectorAll('.edition-2026 .scene-page').forEach(scene => {
+		observer.observe(scene, { box: 'border-box' });
+	});
+	// Al girar el móvil puede cambiar la ventana sin que cambie la altura del contenido.
+	window.addEventListener('resize', () => heights.forEach(updateTrack));
+</script>

@@ -8,7 +8,11 @@ const { id } = Astro.props;
 const screens = [
 	{ id: 'the-archive', label: 'Cine' },
 	{ id: 'archive-genres', label: 'Géneros' },
-	...archiveCollections.map(collection => ({ id: collection.id, label: collection.title })),
+	...archiveCollections.map(collection => ({
+		id: collection.id,
+		label: collection.id === 'archive-cinema-moments' ? 'Momentos de cine' : collection.title,
+	})),
+	{ id: 'archive-reading', label: 'Lecturas' },
 ];
 const index = screens.findIndex(screen => screen.id === id);
 ---

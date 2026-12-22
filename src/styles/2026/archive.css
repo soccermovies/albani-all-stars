@@ -1,0 +1,308 @@
+.archive-scene[id] {
+	--rule: 1px solid #f6efdc52;
+	--gap: clamp(1.5rem, 3vw, 4rem);
+	--print-shadow: -.22rem .22rem var(--pitch-black);
+}
+
+.archive-scene[id] .archive-header > span:first-child {
+	display: flex;
+	align-items: center;
+	gap: .45em;
+	font-size: clamp(1.5rem, 2.35vw, 2.65rem);
+}
+
+.archive-scene[id] .archive-header > span:first-child::before {
+	content: "";
+	width: .85em;
+	aspect-ratio: 1;
+	background: var(--gold);
+	clip-path: var(--star);
+}
+
+.archive-collection, .genre-tops {
+	align-self: center;
+	padding-block: clamp(1rem, 3svh, 3rem);
+}
+
+.archive-title {
+	margin: 0 0 clamp(1.6rem, 4svh, 3rem);
+	color: var(--gold);
+	font: 800 clamp(3.5rem, min(7.8vw, 12svh), 9rem)/.94 var(--display-font);
+	text-transform: uppercase;
+	letter-spacing: -.03em;
+	text-shadow: .045em .05em var(--pitch-black);
+	transform: skew(-4deg);
+	text-wrap: balance;
+}
+
+#archive-cinema-moments {
+	--gap: clamp(1.5rem, 2.6vw, 3.25rem);
+	background: #111916;
+}
+
+#archive-cinema-moments .archive-title {
+	font-size: clamp(3rem, 5.65vw, 7.25rem);
+}
+
+.archive-spread {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(1.5rem, 3.5svh, 3rem) var(--gap);
+}
+
+#archive-cinema-moments .archive-spread {
+	grid-template-columns: minmax(0, .9fr) repeat(2, minmax(0, 1fr));
+}
+
+.archive-group, .memories {
+	border-top: var(--rule);
+}
+
+.archive-group > h4 {
+	margin: .85rem 0 1.2rem;
+	color: var(--gold);
+	font: 700 clamp(.875rem, 1.12vw, 1.25rem)/1.25 var(--folio-font);
+	text-transform: uppercase;
+	letter-spacing: .06em;
+}
+
+.archive-entries {
+	display: grid;
+	gap: clamp(.85rem, 1.8svh, 1.75rem);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.archive-entries li {
+	display: flex;
+	align-items: center;
+	gap: clamp(.85rem, 1.3vw, 1.5rem);
+	min-width: 0;
+}
+
+.archive-entries img, .genre-list img {
+	flex: none;
+	display: block;
+	box-sizing: border-box;
+	width: clamp(3.5rem, min(5.4vw, 8svh), 6rem);
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border: .16rem solid var(--paper);
+	box-shadow: var(--print-shadow);
+	transform: rotate(-2deg);
+}
+
+.archive-entries li:nth-child(even) img, .genre-list li:nth-child(even) img {
+	transform: rotate(2deg);
+}
+
+.archive-entries :is(h4, h5) {
+	margin: 0;
+	font: 800 clamp(1.4rem, 2vw, 2.5rem)/1.02 var(--display-font);
+	text-wrap: pretty;
+	overflow-wrap: anywhere;
+}
+
+.archive-entries p {
+	margin: .4em 0 0;
+	font-size: clamp(1rem, 1.15vw, 1.22rem);
+	line-height: 1.45;
+}
+
+.memories {
+	padding-top: 1.1rem;
+}
+
+.memories img {
+	width: clamp(4rem, min(6vw, 9svh), 7rem);
+	aspect-ratio: 4 / 5;
+}
+
+#archive-series .memories img {
+	width: 36%;
+	aspect-ratio: 16 / 9;
+}
+
+.archive-group.scene .archive-entries li {
+	display: block;
+}
+
+.archive-group.scene img {
+	width: 98%;
+	aspect-ratio: 16 / 9;
+	object-fit: contain;
+	background: var(--pitch-black);
+	border-width: .25rem;
+	margin: 0 auto 1.4rem;
+	transform: rotate(-1deg);
+}
+
+.archive-group.scene:last-child img { transform: rotate(1deg); }
+
+/* Los dos fotogramas conservan su encuadre completo. */
+#archive-cinema-moments .scene {
+	--ink: var(--paper);
+	border-color: var(--ink);
+}
+
+#archive-cinema-moments .scene:last-child {
+	--ink: #ffbd82;
+}
+
+#archive-cinema-moments .scene > h4 {
+	color: var(--ink);
+}
+
+#archive-cinema-moments .scene img {
+	width: 100%;
+	border: none;
+	transform: none;
+	box-shadow: 0 0 0 .4rem var(--pitch-black), 0 .56rem var(--ink);
+}
+
+#archive-cinema-moments .scene:last-child img {
+	filter: brightness(1.74) saturate(.78);
+}
+
+#archive-cinema-moments .scene p {
+	font: clamp(1.05rem, 1.35vw, 1.5rem)/1.4 Georgia, serif;
+	text-wrap: pretty;
+}
+
+#archive-cinema-moments .scene:first-of-type p {
+	font-style: italic;
+	font-size: clamp(1.3rem, 1.85vw, 2rem);
+	text-wrap: balance;
+}
+
+.archive-entry-link, .genre-tops a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: clamp(.9rem, 1.05vw, 1.1rem);
+	color: var(--gold);
+	text-underline-offset: .23em;
+}
+
+.music-rank {
+	min-width: 1.1em;
+	font: 800 italic clamp(1.6rem, 2.2vw, 2.8rem)/1 var(--display-font);
+	color: var(--gold);
+}
+
+.artists ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.artists img { width: min(46%, 8.5rem); }
+.song img { width: 33%; aspect-ratio: 16 / 9; }
+.song h5 { font-size: clamp(1.15rem, 1.5vw, 1.75rem); }
+
+.song blockquote {
+	margin: .4em 0 0;
+	color: var(--gold);
+	font: italic 700 clamp(1.25rem, 1.8vw, 2rem)/1.15 Georgia, serif;
+}
+
+/* Cada clasificación mantiene las cifras alineadas al cambiar de vista. */
+.genre-tops {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	align-items: center;
+	gap: 1rem var(--gap);
+}
+
+.genre-intro { grid-area: 1 / 1; }
+.genre-tops .genre-switch { flex-wrap: wrap; }
+.genre-tops .genre-switch button { font-size: clamp(1.12rem, 1.65vw, 1.75rem); }
+.genre-tops a { grid-column: 1; justify-self: start; }
+.genre-list { grid-column: 2; }
+.genre-tops.interactive .genre-list { grid-row: 1 / 3; }
+
+.genre-list ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.genre-list li {
+	display: grid;
+	grid-template-columns: auto 5.1em minmax(0, 1fr) auto;
+	align-items: center;
+	gap: clamp(.7rem, 1.3vw, 1.5rem);
+	border-top: var(--rule);
+	padding-block: .55rem;
+	font: 800 clamp(1.45rem, 2.1vw, 2.5rem)/1 var(--display-font);
+}
+
+.genre-list img {
+	width: clamp(2.6rem, min(4.2vw, 6.5svh), 4.2rem);
+	aspect-ratio: 2 / 3;
+	border-width: 2px;
+}
+
+.genre-bar {
+	height: .38em;
+	background: #ffffff24;
+}
+
+.genre-bar::before {
+	content: "";
+	display: block;
+	width: var(--size);
+	height: 100%;
+	background: var(--gold);
+}
+
+.genre-score {
+	font: 700 clamp(.875rem, 1.1vw, 1.125rem)/1.2 var(--folio-font);
+	text-align: right;
+	min-width: 12ch;
+}
+.genre-score:has(b:last-child) { min-width: 17ch; }
+.genre-score b { color: var(--gold); font-size: 1.3em; }
+.genre-score:has(b:last-child) b { display: inline-block; min-width: 4.9em; }
+.genre-list p { margin: 1rem 0 0; line-height: 1.5; font-size: .94rem; }
+
+@media (max-width: 68rem) {
+	#archive-cinema-moments .archive-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	#archive-cinema-moments .memories { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.artists li { flex-direction: column; align-items: start; }
+	.artists img { width: min(90%, 7rem); }
+	.song li { display: block; }
+	.song img { width: min(98%, 13rem); margin-bottom: 1rem; }
+	.genre-tops { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); }
+}
+
+@media (max-width: 48rem) {
+	.archive-spread, #archive-cinema-moments .archive-spread,
+	#archive-cinema-moments .memories, .genre-tops {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.archive-title { font-size: clamp(3.25rem, 12vw, 5.5rem); }
+	#archive-cinema-moments .archive-title { font-size: clamp(2.5rem, 9vw, 4rem); }
+	.archive-spread { row-gap: 2rem; }
+	.archive-entries { gap: 1.25rem; }
+	.archive-entries img { width: clamp(3.75rem, 18vw, 6rem); }
+	.artists img { width: min(90%, 8rem); }
+	.song img { width: min(98%, 23rem); }
+	.genre-tops .archive-title { margin-bottom: 1rem; }
+	.genre-tops.interactive .genre-list, .genre-list { grid-area: auto; }
+	.genre-list li { grid-template-columns: auto 1fr auto; gap: .4rem .9rem; }
+	.genre-list img { grid-row: 1 / 3; }
+	.genre-bar { grid-area: 2 / 2 / 3 / 4; height: .28em; }
+	.genre-score, .genre-score:has(b:last-child) { min-width: 0; }
+	.genre-score:has(b:last-child) b { min-width: auto; margin-left: .5em; }
+}
+
+@media (min-width: 68.01rem) and (max-height: 52rem) {
+	.archive-collection { padding-block: 1rem; }
+	.archive-title { margin-bottom: 1.4rem; font-size: 10svh; }
+	#archive-series .scene img { max-width: 69svh; margin-inline: 0; }
+	#archive-series .memories img { max-width: 24svh; }
+	.archive-group > h4 { margin-bottom: .85rem; }
+}
+
+@media (max-width: 23rem) {
+	.genre-list li { font-size: 1.2rem; gap: .4rem .55rem; }
+	.genre-tops .genre-switch button { padding-inline: .4em; }
+}

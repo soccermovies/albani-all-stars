@@ -1,6 +1,16 @@
 import { championsImage } from "./year";
 import type { ImageMetadata } from "astro";
 
+export const cocoTribute = {
+  letter: "Lastimosamente, la pérdida de un gran amigo me dejó una amargura inigualable que a veces todavía siento, sobre todo en estas fechas, cuando recuerdo cuánto disfrutaste de tener una familia y un árbol de Navidad. Dondequiera que estés, este siempre será tu hogar. Aunque te llamara «el insoportable de Coco», eras un gato muy inteligente y te amaba como nunca. Este espacio en el All Stars es para la estrella inigualable que siempre estará en mi corazón. Te extraño mucho, mi querido Coco, dondequiera que estés.",
+  film: {
+    title: "Un gato callejero llamado Bob",
+    year: 2016,
+    review: "Así me pasó. Llegó un gato amarillo a robarse un pedazo de pollo y desde ahí me adoptó a mí.",
+    source: "https://www.justwatch.com/es/pelicula/un-gato-callejero-llamado-bob",
+  },
+};
+
 type FriendPortrait = {
   name: string;
   file: string | ImageMetadata;

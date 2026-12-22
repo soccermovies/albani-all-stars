@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import panel from '../../assets/2026/ikoku-nikki-panel.webp';
+import ArchiveScene from './ArchiveScene.astro';
+---
+
+<ArchiveScene id="archive-reading">
+	<div class="archive-collection reading">
+		<div>
+			<h3 class="archive-title">Lecturas</h3>
+			<h4>Mi parte favorita de <cite>Ikoku Nikki</cite></h4>
+			<blockquote>
+				<p>Tal vez la forma correcta de pensarlo sea que, sin importar lo que hagas por otra persona, no puedes cambiar su corazón ni sus acciones.</p>
+				<p>La mayoría de acciones no dan fruto o siquiera reciben un gracias a cambio.</p>
+			</blockquote>
+		</div>
+		<div class="reading-panel">
+			<Image
+				src={panel}
+				alt="Viñeta en blanco y negro de una persona de perfil. El diálogo se transcribe en el texto de esta sección."
+				widths={[400, 760, 879]}
+				sizes="(max-width: 48rem) 86vw, (max-width: 76rem) 40vw, 31rem"
+				format="webp"
+				quality={85}
+				loading="lazy"
+				decoding="async"
+			/>
+		</div>
+	</div>
+</ArchiveScene>
+
+<style>
+	.reading {
+		display: grid;
+		gap: var(--gap);
+		align-items: center;
+		grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+	}
+
+	.reading h4 {
+		margin: 0 0 1.25rem;
+		border-top: var(--rule);
+		padding-top: 1rem;
+		font: 800 clamp(1.55rem, 3.25vw, 3rem)/1.1 var(--display-font);
+	}
+
+	.reading cite { font-style: normal; }
+
+	.reading blockquote {
+		max-width: 48ch;
+		margin: 0;
+		font: clamp(1.12rem, 1.65vw, 1.65rem)/1.5 Georgia, serif;
+	}
+
+	.reading blockquote p { margin: 0 0 .65em; }
+	.reading blockquote p:last-child { margin-bottom: 0; }
+
+	.reading-panel {
+		justify-self: center;
+		width: min(96%, 31rem, 61svh);
+		position: relative;
+		isolation: isolate;
+		margin-block: 1rem;
+	}
+
+	.reading-panel::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		transform: rotate(3deg);
+		background: radial-gradient(#09133580 1px, transparent 1.5px) 0 0 / 5px 5px var(--gold);
+		z-index: -1;
+	}
+
+	.reading img {
+		box-sizing: border-box;
+		display: block;
+		width: 100%;
+		height: auto;
+		border: .3rem solid var(--paper);
+		transform: rotate(-1deg);
+		box-shadow: var(--print-shadow);
+	}
+
+	@media (max-width: 48rem) {
+		.reading { grid-template-columns: minmax(0, 1fr); }
+		.reading-panel { width: min(96%, 31rem); }
+	}
+</style>

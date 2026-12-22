@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import ArchiveScene from './ArchiveScene.astro';
+import { archiveCollections } from '../../data/2026/archive';
+---
+
+{archiveCollections.map(collection => (
+	<ArchiveScene id={collection.id}>
+		<div class="archive-collection">
+			<h3 class="archive-title">{collection.title}</h3>
+			<div class="archive-spread">
+				{collection.entries && (
+					<ul class="archive-entries memories" role="list">
+						{collection.entries.map(entry => (
+							<li>
+								<img src={entry.image} width="160" height="200" alt="" loading="lazy" decoding="async" />
+								<div>
+									<h4>{entry.title}</h4>
+									{entry.note && <p>{entry.note}</p>}
+								</div>
+							</li>
+						))}
+					</ul>
+				)}
+				{collection.groups.map((group, groupIndex) => {
+					const groupId = `${collection.id}-group-${groupIndex}`;
+					const List = group.layout === 'ranking' ? 'ol' : 'ul';
+					return (
+						<section class:list={['archive-group', group.layout]} aria-labelledby={groupId}>
+							<h4 id={groupId}>{group.title}</h4>
+							<List class="archive-entries" role="list">
+								{group.entries.map((entry, index) => (
+									<li>
+										{group.layout === 'ranking' && <span class="music-rank">{index + 1}.</span>}
+										{typeof entry.image === 'string' ? (
+											<img src={entry.image} width="160" height="160" alt="" loading="lazy" decoding="async" />
+										) : (
+											<Image
+												src={entry.image}
+												widths={[400, 640, 800]}
+												sizes="(max-width: 48rem) 90vw, (max-width: 68rem) 44vw, 29vw"
+												format="webp"
+												quality={84}
+												alt={entry.alt ?? ''}
+												loading="lazy"
+												decoding="async"
+											/>
+										)}
+										<div>
+											<h5>{entry.title}</h5>
+											{group.layout === 'song' ? (
+												<blockquote lang="en">«{entry.note}»</blockquote>
+											) : entry.note && <p>{entry.note}</p>}
+											{entry.link && <a class="archive-entry-link" href={entry.link.url}>{entry.link.label}</a>}
+										</div>
+									</li>
+								))}
+							</List>
+						</section>
+					);
+				})}
+			</div>
+		</div>
+	</ArchiveScene>
+))}

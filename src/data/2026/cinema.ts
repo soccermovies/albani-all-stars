@@ -20,12 +20,27 @@ export const filmTops = [
   { title: 'Animadas', items: animated },
 ];
 
+// Una película del diario ilustra cada género de las dos clasificaciones.
+const genrePosters: Record<string, string> = {
+  Drama: 'tt5363618',
+  Comedia: 'tt26443616',
+  Suspenso: 'tt0047396',
+  Romance: 'tt0382189',
+  Terror: 'tt1312221',
+  Documental: 'tt13524234',
+  Historia: 'tt35511966',
+  Biografía: 'tt10948718',
+  Bélico: 'tt6841122',
+  Deporte: 'tt32916440',
+};
+
 const genres = new Set(films.flatMap(film => film.genres));
 const counts = Array.from(genres, name => {
   const viewed = films.filter(film => film.genres.includes(name));
   const scored = rated.filter(film => film.genres.includes(name));
   const total = scored.reduce((sum, film) => sum + film.rating, 0);
-  return { name, count: viewed.length, rated: scored.length, mean: scored.length ? total / scored.length : 0 };
+  const example = viewed.find(film => film.id === genrePosters[name]);
+  return { name, example, count: viewed.length, rated: scored.length, mean: scored.length ? total / scored.length : 0 };
 });
 
 const mostViewed = counts.sort((a, b) => b.count - a.count);

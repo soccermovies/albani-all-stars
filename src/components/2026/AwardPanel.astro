@@ -1,6 +1,5 @@
 ---
 import type { Award } from '../../data/2026/awards';
-import AwardPrint from './AwardPrint.astro';
 import ScreenQuote from '../ScreenQuote.astro';
 
 interface Props {
@@ -9,11 +8,10 @@ interface Props {
 }
 
 const { award, index } = Astro.props;
-const image = 'image' in award ? award.image : null;
 const favorite = 'favorite' in award;
+const winner = favorite ? award.favorite : award.winner;
 const stamp = favorite ? award.stamp : '¡Ganó!';
-const otherOptions = 'otherOptions' in award ? award.otherOptions : null;
-const video = 'video' in award ? award.video : null;
+const image = 'image' in award ? award.image : null;
 ---
 
 <li class="award" id={`award-${index}`} data-kind={favorite ? 'favorite' : 'winner'}>
@@ -24,45 +22,59 @@ const video = 'video' in award ? award.video : null;
 					<path fill="currentColor" d="M0 0H72L284 167 139 0H160L295 174 244 0H265L301 166 381 0H450L310 169 556 0H600V25L331 163 600 64V73L342 165 600 119V165L334 177 600 185V200L339 185 600 249V271L332 191 600 321V360H571L324 198 478 360H429L311 199 346 360H331L303 194 243 360H189L293 195 94 360H42L276 202 0 333V304L265 201 0 258V211L267 187 0 179V165L262 176 0 117V88L270 167 0 42Z" />
 					<path fill="var(--award-ink)" d="M0 7 131 109 0 28ZM0 129 160 164 0 142ZM0 247 123 221 0 261ZM600 15 454 109 600 37ZM600 57 514 98 600 67ZM600 213 435 190 600 226ZM600 347 474 269 600 331Z" />
 				</svg>
-				{'image' in award ? (
-					<img src={`/2026/awards/${award.image.file}`} alt={award.image.alt} loading="lazy" decoding="async" />
-				) : (
-					<AwardPrint art={award.art} />
-				)}
 				<span class="award-halftone" aria-hidden="true"></span>
+				{image ? (
+					<img class="award-photo" src={`/2026/awards/${image.file}`} alt={image.alt} loading="lazy" decoding="async" />
+				) : (
+					<div class="phrase-print" aria-hidden="true">{winner}</div>
+				)}
 				<svg class="glint" aria-hidden="true" viewBox="0 0 90 100" fill="var(--paper)" stroke="var(--award-ink)" stroke-width="3">
 					<path d="M54 5Q55 42 86 43 55 50 52 88 50 50 22 46 51 42 54 5Z"/>
 					<path d="M16 59Q17 73 30 75 18 79 16 94 15 79 3 77 14 74 16 59Z"/>
 				</svg>
 			</div>
-			<span class="award-stamp" data-side={image?.stampSide} aria-hidden="true">{stamp}</span>
+			<span class="award-stamp" data-side={image?.stampSide} aria-hidden="true">{image ? stamp : "1.º"}</span>
 		</div>
 		{image && <figcaption>
-			<a href={image.source}>{image.credit}</a>
-			{image.license && <> · <a href={image.license}>CC BY 4.0</a></>}
+			{image.source ? <a href={image.source}>{image.credit}</a> : image.credit}
+			{image.license && <> · <a href={image.license}>{image.license.includes('by-sa') ? 'CC BY-SA 4.0' : 'CC BY 4.0'}</a></>}
+			<span> · </span><a href="/2026/awards/nominees/credits.txt">Créditos de miniaturas</a>
 		</figcaption>}
 	</figure>
 
 	<div class="award-result">
 		<h3>{award.category}</h3>
-		<p class="award-winner"><strong>{favorite ? award.favorite : award.winner}</strong></p>
+		<p class:list={['award-winner', { 'phrase-winner': !image }]}>{!image && 'Primer lugar · '}<strong>{winner}</strong></p>
 		{award.reason && <p class="award-reason">{award.reason}</p>}
-		{video && <p class="award-video">
-			<a href={video.url} target="_blank" rel="noopener noreferrer">{video.label}</a>
+		{award.video && <p class="award-video">
+			<a href={award.video.url} target="_blank" rel="noopener noreferrer">{award.video.label}</a>
 		</p>}
 		{award.quote && <ScreenQuote quote={award.quote} />}
-		{otherOptions && otherOptions.length > 0 && <div class="award-nominees">
-			<p>Otras opciones</p>
-			<ul role="list">
-				{otherOptions.map((option) => <li>{option}</li>)}
-			</ul>
-		</div>}
-		{'nominees' in award && award.nominees.length > 0 && <div class="award-nominees">
-			<p>También compitieron</p>
-			<ul role="list">
-				{award.nominees.map((nominee) => <li>{nominee}</li>)}
-			</ul>
-		</div>}
+		{'runnersUp' in award ? (
+			<ol class="phrase-places" start="2" role="list" aria-label="Siguientes puestos">
+				{award.runnersUp.map((phrase, place) => (
+					<li>
+						<span>{place + 2}.º</span>
+						<strong lang={phrase.lang}>{phrase.text}</strong>
+					</li>
+				))}
+			</ol>
+		) : (
+			<div class="award-nominees">
+				<p>{award.nomineesLabel ?? (favorite ? 'Otras opciones' : 'También compitieron')}</p>
+				<ul role="list">
+					{award.nominees.map(({ name, detail, thumbnail, place }) => (
+						<li>
+							<img src={`/2026/awards/nominees/${thumbnail}.webp`} alt="" width="72" height="72" loading="lazy" decoding="async" />
+							<div>
+								<strong>{place && `${place}.º · `}{name}</strong>
+								{detail && <span>{detail}</span>}
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		)}
 	</div>
 </li>
 
@@ -70,7 +82,7 @@ const video = 'video' in award ? award.video : null;
 	.award {
 		display: grid;
 		grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-		align-items: center;
+		align-items: start;
 		gap: 1.25rem 5vw;
 		padding-block: clamp(1rem, 3svh, 2.5rem);
 	}
@@ -82,7 +94,7 @@ const video = 'video' in award ? award.video : null;
 		position: relative;
 		isolation: isolate;
 		container-type: inline-size;
-		height: clamp(12rem, min(32vw, 46svh), 35rem);
+		height: clamp(15rem, min(33vw, 46svh), 35rem);
 	}
 
 	/* The ink backing stays still as the printed layers are revealed. */
@@ -118,13 +130,13 @@ const video = 'video' in award ? award.video : null;
 		background: var(--award-gold);
 	}
 
-	img {
+	.award-photo {
 		position: absolute;
 		inset: 0;
 		margin: auto;
 		box-sizing: border-box;
-		max-width: 88%;
-		max-height: 100%;
+		max-width: 80%;
+		max-height: 97%;
 		background: var(--paper);
 		border: max(3px, .85cqi) solid var(--paper);
 		outline: max(2px, .52cqi) solid var(--award-ink);
@@ -153,9 +165,9 @@ const video = 'video' in award ? award.video : null;
 		position: absolute;
 		z-index: 2;
 		left: 1%;
-		bottom: 6%;
+		bottom: 2%;
 		padding: .04em .32em .19em;
-		font: 800 9cqi/.95 var(--display-font);
+		font: 800 7.4cqi/.95 var(--display-font);
 		letter-spacing: -.025em;
 		text-transform: uppercase;
 		background: #c92124;
@@ -172,11 +184,12 @@ const video = 'video' in award ? award.video : null;
 	}
 
 	[data-kind="favorite"] .award-stamp {
-		font-size: 6.8cqi;
+		font-size: 6.4cqi;
 	}
 
 	figcaption {
-		margin-top: 1.1rem;
+		margin-top: 1rem;
+		text-align: center;
 		font-size: .75rem;
 		line-height: 1.4;
 	}
@@ -204,7 +217,7 @@ const video = 'video' in award ? award.video : null;
 		text-shadow: .036em .04em var(--award-ink), .056em .06em #ff3564;
 	}
 
-	strong { font-weight: inherit; }
+	.award-winner strong { font-weight: inherit; }
 
 	.award-reason {
 		max-width: 42ch;
@@ -225,35 +238,124 @@ const video = 'video' in award ? award.video : null;
 
 	.award-nominees p { font-size: .82rem; }
 
-	ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: .25rem 1.25rem;
-		padding: .38rem 0 0;
+	.award-nominees ul {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: .9rem;
+		padding: .75rem 0 0;
 		list-style: none;
-		line-height: 1.45;
 	}
 
-	li li {
+	.award-nominees ul:has(li:nth-child(3)) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.award-nominees li {
 		display: flex;
 		align-items: center;
-		gap: .45rem;
+		gap: .7rem;
+		line-height: 1.15;
 	}
 
-	li li::before {
-		content: '';
-		width: .8em;
+	.award-nominees img {
+		flex: none;
+		box-sizing: border-box;
+		width: clamp(3rem, min(5.3vw, 8svh), 5.25rem);
+		height: auto;
 		aspect-ratio: 1;
-		background: var(--award-gold);
-		clip-path: var(--star);
+		object-fit: contain;
+		background: var(--award-ink);
+		border: 2px solid var(--paper);
+		transform: rotate(-3deg);
+	}
+
+	.award-nominees li:nth-child(even) img { transform: rotate(3deg); }
+	.award-nominees strong {
+		font: 800 clamp(1.075rem, 1.55vw, 1.65rem)/1.05 var(--display-font);
+		overflow-wrap: anywhere;
+		text-wrap: pretty;
+	}
+
+	.award-nominees span {
+		display: block;
+		margin-top: .25rem;
+		font-size: .85rem;
+		line-height: 1.25;
+	}
+
+	.phrase-print, .phrase-places li {
+		color: var(--award-ink);
+		border: .2rem solid var(--award-ink);
+		background: var(--paper);
+		text-transform: uppercase;
+		box-shadow: -.08em .08em #ff3564, .07em -.06em #46e5ec;
+		transform: rotate(-4deg);
+	}
+
+	.phrase-print {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-content: center;
+		box-sizing: border-box;
+		width: 69%;
+		height: 73%;
+		margin: auto;
+		font: 800 min(17cqi, 16svh)/.85 var(--display-font);
+		letter-spacing: -.03em;
+		text-align: center;
+		text-shadow: .025em .025em #ff6689;
+	}
+
+	.phrase-winner {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		transform: none;
+		white-space: nowrap;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.phrase-places {
+		display: grid;
+		gap: clamp(.9rem, 3svh, 2rem);
+		list-style: none;
+		padding: 0;
+		margin: 1.5rem 0 0;
+	}
+
+	.phrase-places li {
+		display: flex;
+		align-items: center;
+		gap: .45em;
+		padding: .32em .48em;
+		background: #79e4ec;
+		font: 800 clamp(1.55rem, min(3vw, 5svh), 3.5rem)/.98 var(--display-font);
+		transform: rotate(-2deg);
+	}
+
+	.phrase-places li:nth-child(even) { background: #ff9fba; transform: rotate(1deg); }
+	.phrase-places strong { font-weight: inherit; text-wrap: balance; }
+	.phrase-places span { font-size: 1.4em; }
+
+	@media (max-width: 65rem) {
+		.award-nominees li { flex-direction: column; align-items: start; gap: .45rem; }
+		.award-nominees img { width: 3.5rem; }
 	}
 
 	@media (max-width: 48rem), (orientation: portrait) and (max-width: 64rem) {
-		.award { grid-template-columns: 1fr; }
-		.award-art { height: min(55vw, 28svh, 25rem); }
+		.award { grid-template-columns: minmax(0, 1fr); }
+		.award-art { height: min(53vw, 26svh, 25rem); }
 		.award-winner { font-size: clamp(2rem, min(11vw, 6svh), 4rem); }
 		figcaption { margin-top: max(.85rem, 3vw); }
-		ul { font-size: .91rem; }
+		.award-photo { max-width: 76%; }
+		.award-nominees ul { gap: .7rem; }
+		.award-nominees img { width: clamp(3rem, 14vw, 4.25rem); }
+		.phrase-places { margin-top: .85rem; }
+		.phrase-print { font-size: min(17cqi, 10svh); }
+		.award-result { --quote-margin: .55rem 0 0; }
 	}
 
 	@media (min-width: 34rem) and (max-height: 30rem) and (orientation: landscape) {
@@ -282,6 +384,7 @@ const video = 'video' in award ? award.video : null;
 
 	@media (orientation: landscape) and (max-height: 30rem) {
 		.award-art { height: 35svh; }
+		.phrase-print { font-size: 12svh; }
 		.award-winner { font-size: 4.4vw; }
 		.award-nominees { margin-top: .4rem; padding-top: .35rem; }
 	}
@@ -296,7 +399,7 @@ const video = 'video' in award ? award.video : null;
 			animation: award-ink var(--half-beat) steps(3, end) var(--quarter-beat) backwards;
 		}
 
-		[data-reveal] .award-winner {
+		[data-reveal] .award-winner:not(.phrase-winner), [data-reveal] .phrase-places {
 			animation: award-name var(--quarter-beat) var(--ease-out) var(--half-beat) backwards;
 		}
 
@@ -304,7 +407,7 @@ const video = 'video' in award ? award.video : null;
 			animation: award-stamp var(--quarter-beat) var(--ease-out) calc(var(--beat) * .75) backwards;
 		}
 
-		[data-reveal="queued"] :is(.award-panel, .award-halftone, .award-winner, .award-stamp) {
+		[data-reveal="queued"] :is(.award-panel, .award-halftone, .award-winner, .award-stamp, .phrase-places) {
 			animation-play-state: paused;
 		}
 

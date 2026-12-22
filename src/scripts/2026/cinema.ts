@@ -8,6 +8,7 @@ if (cinema) {
   const [previous, next] = cinema.querySelectorAll<HTMLButtonElement>('.movie-nav button');
   const counter = cinema.querySelector('.film-index')!;
   const status = cinema.querySelector('.film-status')!;
+  const cutoff = cinema.querySelector<HTMLElement>('.cutoff')!;
   const positions = sets.map(() => 0);
   let active = 0;
 
@@ -15,6 +16,7 @@ if (cinema) {
     const movies = sets[active];
     const current = positions[active];
     const count = movies.length;
+    cutoff.hidden = count < 5;
     buttons.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === active));
       groups[i].setAttribute('aria-hidden', String(i !== active));

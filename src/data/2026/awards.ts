@@ -4,45 +4,46 @@ type AwardImage = {
   file: string;
   alt: string;
   credit: string;
-  source: string;
+  source?: string;
   license?: string;
   stampSide?: 'left' | 'right';
 };
 
-export type FavoriteArt =
-  | { kind: 'wicked' }
-  | {
-      kind: 'shirt';
-      team: 'chelsea' | 'arsenal' | 'madrid' | 'england' | 'spain';
-      lettering: string;
-      number?: number;
-    };
+type Candidate = {
+  name: string;
+  thumbnail: string;
+  detail?: string;
+  place?: number;
+};
 
-// Los favoritos personales no compiten con los premios del año.
+type Selection =
+  | { winner: string }
+  | { favorite: string; stamp: 'Favorito' | 'Favorita' };
+
 export type Award = {
   category: string;
   label?: string;
   reason?: string;
   quote?: ScreenQuote;
+  video?: { label: string; url: string };
 } & (
-  | { winner: string; nominees: string[]; image: AwardImage }
-  | { winner: string; art: { kind: 'quote' } }
-  | {
-      favorite: string;
-      stamp: 'Favorito' | 'Favorita';
-      art: FavoriteArt;
-      reason?: string;
-      otherOptions?: string[];
-      video?: { label: string; url: string };
-    }
+  | (Selection & { image: AwardImage; nominees: Candidate[]; nomineesLabel?: string })
+  | { winner: string; runnersUp: { text: string; lang?: string }[] }
 );
+
+const dunePosters = "https://dunenewsnet.com/2026/03/dune-part-three-character-posters-revealed/";
+const mbappe = { name: "Kylian Mbappé", thumbnail: "mbappe" };
+const bellingham = { name: "Jude Bellingham", thumbnail: "bellingham" };
 
 export const awards: Award[] = [
   {
     category: "Película del año",
     winner: "Proyecto Fin del Mundo",
     quote: screenQuotes.filmAward,
-    nominees: ["The Children’s Hour", "Wicked"],
+    nominees: [
+      { name: "The Children’s Hour", thumbnail: "childrens-hour" },
+      { name: "Wicked", thumbnail: "wicked" },
+    ],
     reason: "Me gustó mucho cómo está filmada y me encariñé con los dos protagonistas.",
     image: {
       file: "project-hail-mary.webp",
@@ -52,10 +53,30 @@ export const awards: Award[] = [
     },
   },
   {
+    category: "Mejor actriz de cine",
+    label: "Actriz",
+    winner: "Zendaya",
+    reason: "Por su actuación en Dune: Part Three.",
+    nomineesLabel: "Otras opciones",
+    image: {
+      file: "zendaya.webp",
+      alt: "Zendaya como Chani en el cartel de Dune: Part Three.",
+      credit: "Warner Bros. · Dune News Net",
+      source: dunePosters,
+    },
+    nominees: [
+      { name: "Anya Taylor-Joy", thumbnail: "anya", detail: "Dune: Part Three" },
+      { name: "Cynthia Erivo", thumbnail: "cynthia", detail: "Wicked: Por siempre" },
+    ],
+  },
+  {
     category: "Serie del año",
     winner: "Pluribus",
     quote: screenQuotes.seriesAward,
-    nominees: ["Bridgerton", "Enemies with Benefits"],
+    nominees: [
+      { name: "Bridgerton", thumbnail: "bridgerton" },
+      { name: "Enemies with Benefits", thumbnail: "enemies" },
+    ],
     reason: "Me identifiqué con Carol y me encantó Zosia.",
     image: {
       file: "pluribus.webp",
@@ -68,7 +89,10 @@ export const awards: Award[] = [
   {
     category: "Personaje del año",
     winner: "Zosia (Pluribus)",
-    nominees: ["Lal (Lallalin)", "Elise (The Body)"],
+    nominees: [
+      { name: "Lal", thumbnail: "lal", detail: "Lallalin" },
+      { name: "Elise", thumbnail: "elise", detail: "The Body" },
+    ],
     reason: "Zosia fue el personaje que más me llamó la atención por su cercanía, su misterio y la forma en que acompaña a Carol.",
     image: {
       file: "zosia.webp",
@@ -80,7 +104,10 @@ export const awards: Award[] = [
   {
     category: "Canción del año",
     winner: "Drop Dead",
-    nominees: ["Maggots for Brains", "Loser"],
+    nominees: [
+      { name: "Maggots for Brains", thumbnail: "maggots" },
+      { name: "Loser", thumbnail: "loser" },
+    ],
     reason: "Esta canción se volvió imposible de separar de una serie que estaba viendo y terminó acompañándome durante gran parte del año.",
     image: {
       file: "drop-dead.webp",
@@ -92,7 +119,10 @@ export const awards: Award[] = [
   {
     category: "Artista del año",
     winner: "Olivia Rodrigo",
-    nominees: ["Taylor Swift", "Ariana Grande"],
+    nominees: [
+      { name: "Taylor Swift", thumbnail: "taylor" },
+      { name: "Ariana Grande", thumbnail: "ariana" },
+    ],
     reason: "Fue la artista que más disfruté escuchar y sacó mi álbum favorito.",
     image: {
       file: "olivia-rodrigo.webp",
@@ -105,7 +135,10 @@ export const awards: Award[] = [
   {
     category: "Álbum del año",
     winner: "you seem pretty sad for a girl",
-    nominees: ["Wicked: Por siempre", "evermore"],
+    nominees: [
+      { name: "Wicked: Por siempre", thumbnail: "wicked-for-good" },
+      { name: "evermore", thumbnail: "evermore" },
+    ],
     reason: "Es el álbum que más disfruté escuchar y el que mejor representó la mezcla de sentimientos de este año.",
     image: {
       file: "you-seem-pretty-sad.webp",
@@ -115,48 +148,81 @@ export const awards: Award[] = [
     },
   },
   {
-    category: "Frase del año",
+    category: "Frases del año",
     label: "Frases",
     winner: "Fumar lumpia",
-    art: { kind: "quote" },
+    runnersUp: [
+      { text: "albani es muy albani" },
+      { text: "me at the delusional store", lang: "en" },
+    ],
   },
   {
-    category: "Personaje favorito de películas",
-    label: "Wicked",
+    category: "Personaje favorito de cine",
+    label: "Cine",
     favorite: "Elphaba",
     stamp: "Favorito",
-    otherOptions: ["Iron Man"],
+    nominees: [
+      { name: "Iron Man", thumbnail: "iron" },
+    ],
     reason: "Elphaba fue mi personaje favorito por su fuerza, su transformación y la valentía con la que enfrenta las consecuencias de sus decisiones.",
-    art: { kind: "wicked" },
+    image: {
+      file: "elphaba.webp",
+      alt: "Cynthia Erivo como Elphaba con su sombrero y su escoba.",
+      credit: "Universal Pictures · IMP Awards",
+      source: "https://www.impawards.com/2024/wicked_ver8.html",
+    },
   },
   {
     category: "Equipo femenino favorito",
     label: "Equipo",
     favorite: "Chelsea femenino",
     stamp: "Favorito",
-    otherOptions: ["2.º — Barcelona femenino", "3.º — Real Madrid femenino"],
-    art: { kind: "shirt", team: "chelsea", lettering: "Chelsea" },
+    nominees: [
+      { name: "Barcelona femenino", thumbnail: "barcelona", place: 2 },
+      { name: "Real Madrid femenino", thumbnail: "madrid", place: 3 },
+    ],
+    image: {
+      file: "chelsea.webp",
+      alt: "Las jugadoras del Chelsea posan en el campo antes del partido ante el Liverpool.",
+      credit: "Chelsea FC",
+      source: "https://www.chelseafc.com/en/news/article/in-pictures-invincible-blues-lift-the-wsl-trophy",
+    },
   },
   {
     category: "Jugadora favorita",
     label: "Jugadora",
     favorite: "Alessia Russo",
     stamp: "Favorita",
-    otherOptions: ["Caroline Graham Hansen", "Ellie Carpenter (Chelsea)"],
-    // https://www.arsenal.com/fixtures/women/players
-    art: { kind: "shirt", team: "arsenal", lettering: "Russo", number: 23 },
+    nominees: [
+      { name: "Caroline Graham Hansen", thumbnail: "hansen" },
+      { name: "Ellie Carpenter", thumbnail: "carpenter", detail: "Chelsea" },
+    ],
+    image: {
+      file: "russo.webp",
+      alt: "Alessia Russo levanta la copa con la camiseta del Arsenal.",
+      credit: "Archivo de Albani All Stars",
+    },
   },
   {
     category: "Jugador favorito del Real Madrid",
     label: "Real Madrid",
     favorite: "Arda Güler",
     stamp: "Favorito",
-    reason: "Su gol contra el Bayern fue el mejor del año. Mbappé quedó segundo y Bellingham, tercero.",
+    reason: "Su gol contra el Bayern fue el mejor del año.",
     video: {
       label: "Ver el gol de Arda Güler contra el Bayern en YouTube",
       url: "https://www.youtube.com/watch?v=IBIS0ZvH2Cw",
     },
-    art: { kind: "shirt", team: "madrid", lettering: "Güler", number: 15 },
+    nominees: [
+      { ...mbappe, place: 2 },
+      { ...bellingham, place: 3 },
+    ],
+    image: {
+      file: "guler.webp",
+      alt: "Arda Güler en el campo con la camiseta del Real Madrid.",
+      credit: "Real Madrid CF",
+      source: "https://www.realmadrid.com/en-US/news/football/first-team/latest-news/arda-guler-el-unico-madridista-que-ha-participado-en-todos-los-partidos-esta-temporada-23-12-2025",
+    },
   },
   {
     category: "Jugador favorito del Mundial 2026",
@@ -164,7 +230,17 @@ export const awards: Award[] = [
     favorite: "Pau Cubarsí",
     stamp: "Favorito",
     reason: "Me gustó cómo jugó durante todo el torneo.",
-    otherOptions: ["Jude Bellingham", "Harry Kane", "Kylian Mbappé"],
-    art: { kind: "shirt", team: "spain", lettering: "Cubarsí" },
+    nominees: [
+      bellingham,
+      { name: "Harry Kane", thumbnail: "kane" },
+      mbappe,
+    ],
+    image: {
+      file: "cubarsi.webp",
+      alt: "Pau Cubarsí con la camiseta roja de la selección española.",
+      credit: "Bryan Berlin · Imagen redimensionada",
+      source: "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Argentina_v_Spain_19_July_2026-181_%28cropped%29.jpg",
+      license: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
   },
 ];

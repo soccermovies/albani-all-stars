@@ -4,7 +4,8 @@ import ScreenQuote from '../../components/ScreenQuote.astro';
 import SceneNav from '../../components/2026/SceneNav.astro';
 import ChapterIndex from '../../components/2026/ChapterIndex.astro';
 import ChapterIndexButton from '../../components/2026/ChapterIndexButton.astro';
-import ArchiveScene from '../../components/2026/ArchiveScene.astro';
+import ArchiveCollections from '../../components/2026/ArchiveCollections.astro';
+import ArchiveReading from '../../components/2026/ArchiveReading.astro';
 import OpeningCredits from '../../components/2026/OpeningCredits.astro';
 import ProjectCollage from '../../components/2026/ProjectCollage.astro';
 import SigningCollage from '../../components/2026/SigningCollage.astro';
@@ -14,7 +15,6 @@ import AwardPanel from '../../components/2026/AwardPanel.astro';
 import CinemaArchive from '../../components/2026/CinemaArchive.astro';
 import TheImpact from '../../components/2026/TheImpact.astro';
 import EndCredits from '../../components/2026/EndCredits.astro';
-import { archiveCollections } from '../../data/2026/archive';
 import { awards } from '../../data/2026/awards';
 import { footballMemory, yearMoments } from '../../data/2026/year';
 import { editions } from '../../data/editions';
@@ -115,58 +115,8 @@ const memories = [
 
 		<section class="the-archive" id="the-archive" aria-labelledby="archive-title" lang="es" tabindex="-1">
 			<CinemaArchive />
-			{archiveCollections.map(collection => (
-				<ArchiveScene id={collection.id}>
-					<div class="archive-collection">
-						<div class="collection-heading">
-							<h3>{collection.title}</h3>
-							{collection.image && (
-								<img class="archive-still" src={collection.image} alt="" loading="lazy" />
-							)}
-						</div>
-						{collection.groups ? (
-							<div class="archive-groups">
-								{collection.groups.map((group, groupIndex) => (
-									<section class="archive-group" aria-labelledby={`${collection.id}-group-${groupIndex}`}>
-										<h4 id={`${collection.id}-group-${groupIndex}`}>{group.title}</h4>
-										{group.ranked === false ? (
-											<ul class="archive-entries music-artists" role="list">
-												{group.entries.map((entry) => (
-													<li>
-														<h5>{entry.title}</h5>
-														{entry.note && <p>{entry.note}</p>}
-													</li>
-												))}
-											</ul>
-										) : (
-											<ol class="archive-entries" role="list">
-												{group.entries.map((entry, entryIndex) => (
-													<li>
-														<span class="music-rank" aria-hidden="true">{String(entryIndex + 1).padStart(2, '0')}</span>
-														<div>
-															<h5>{entry.title}</h5>
-															{entry.note && <p>{entry.note}</p>}
-														</div>
-													</li>
-												))}
-											</ol>
-										)}
-									</section>
-								))}
-							</div>
-						) : (
-							<ul class="archive-entries" role="list">
-								{collection.entries?.map((entry) => (
-									<li>
-										<h4>{entry.title}</h4>
-										{entry.note && <p>{entry.note}</p>}
-									</li>
-								))}
-							</ul>
-						)}
-					</div>
-				</ArchiveScene>
-			))}
+			<ArchiveCollections />
+			<ArchiveReading />
 		</section>
 
 		<TheImpact />

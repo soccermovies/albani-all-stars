@@ -237,6 +237,7 @@ html:has(.credits-viewer[open]) { overflow: hidden; }
 .end-credits .after-credits {
 	--ticket: #ffca47;
 	--scene-accent: var(--ticket);
+	background: #100f12;
 	grid-template-rows: 1fr auto auto;
 	gap: clamp(1.25rem, 3svh, 3rem);
 }
@@ -247,7 +248,7 @@ html:has(.credits-viewer[open]) { overflow: hidden; }
 	display: grid;
 	place-items: center;
 	overflow: clip;
-	padding-block: min(5vw, 4svh);
+	padding-block: min(5vw, 2.5svh);
 }
 
 /* El papel de cada pista sobresale por un extremo del encuadre. */
@@ -318,10 +319,21 @@ html:has(.credits-viewer[open]) { overflow: hidden; }
 	content: "";
 	position: absolute;
 	z-index: -1;
-	inset: -.18em 4% auto;
-	height: 1.5em;
+	inset: .2em 14% auto;
+	height: 1.55em;
 	background: var(--pitch-black);
 	mask: var(--paper-edge) center / 100% 100%;
+}
+
+.preview-label {
+	display: block;
+	width: fit-content;
+	margin: 0 auto .4em;
+	padding: .3em .7em;
+	background: var(--pitch-black);
+	color: var(--ticket);
+	font: 700 clamp(.75rem, .13em, 1.125rem)/1.2 var(--folio-font);
+	letter-spacing: .12em;
 }
 
 .preview-poster .paper-cut {
@@ -344,7 +356,7 @@ html:has(.credits-viewer[open]) { overflow: hidden; }
 }
 
 .preview-events li {
-	border-top: 1px solid #f6efdc80;
+	border-top: 2px solid var(--accent);
 	padding-top: clamp(.65rem, 1.2vw, 1.25rem);
 }
 
@@ -376,6 +388,7 @@ html:has(.credits-viewer[open]) { overflow: hidden; }
 
 .preview-events p {
 	margin: .75rem 0 0;
+	color: var(--accent);
 	font: 700 clamp(.875rem, 1.1vw, 1.125rem)/1.4 var(--folio-font);
 }
 
@@ -384,7 +397,7 @@ html:has(.credits-viewer[open]) { overflow: hidden; }
 	.preview-events { grid-template-columns: 1fr; }
 	.preview-events li > a { font-size: clamp(1.75rem, 7.4vw, 2.5rem); }
 	.preview-events li > a span { max-width: none; }
-	.preview-poster h3 { font-size: min(13.8vw, 11svh); }
+	.preview-poster h3 { font-size: min(12.5vw, 9.5svh); }
 	.preview-art span { width: 77%; height: 62%; }
 	.preview-art [data-preview="brasil"] { left: -19%; top: 0; }
 	.preview-art [data-preview="spider-verse"] { right: -20%; top: 39%; }

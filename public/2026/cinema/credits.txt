@@ -1,6 +1,6 @@
-Pósteres de las películas de 2026 · Albani All Stars
+Imágenes de El Archivo · Albani All Stars 2026
 
-Los pósteres pertenecen a sus respectivos titulares. Imágenes de MetaHub, identificadas por su ficha de IMDb.
+Los pósteres pertenecen a sus respectivos titulares. Las fuentes de cada imagen se indican junto a su ficha de IMDb.
 Clasificación editorial en español basada en Cinemeta y contrastada con fichas de cine. Las puntuaciones son personales.
 
 Algunas fichas consultadas para las clasificaciones por género
@@ -87,3 +87,43 @@ https://images.metahub.space/poster/medium/tt31378509/img
 La Bola Negra (2026)
 https://www.imdb.com/title/tt35511966/
 https://images.metahub.space/poster/medium/tt35511966/img
+
+Coyote vs. Acme (2026)
+https://www.imdb.com/title/tt1756855/
+Arte promocional aportado por la autora del archivo.
+
+Lesbian Space Princess (2025)
+https://www.imdb.com/title/tt29781139/
+Arte promocional aportado por la autora del archivo.
+
+Géneros del año y recuerdos de cine
+
+Las miniaturas de géneros utilizan los carteles del diario. Carteles adicionales de MetaHub:
+Summerland (2020) · https://images.metahub.space/poster/medium/tt6841122/img
+Marty Supreme (2025) · https://images.metahub.space/poster/medium/tt32916440/img
+I Am Not a Witch (2017) · https://images.metahub.space/poster/medium/tt6213284/img
+
+The Children’s Hour (1961) y La reina Carlota: Una historia de Bridgerton (2023)
+Fotogramas aportados por la autora del archivo.
+
+Series y música
+
+Bridgerton · MetaHub
+https://images.metahub.space/background/medium/tt8740790/img
+
+Enemies with Benefits · Lesbicanarias
+https://lesbicanarias.es/enemies-with-benefits-resena
+
+Ted Lasso · Arte promocional de la cuarta temporada · Apple TV
+https://www.apple.com/tv-pr/originals/ted-lasso/episodes-images/
+
+expectations · Olivia Rodrigo con Chappell Roan · Miniatura del video oficial
+https://www.youtube.com/watch?v=gsZauX8gwxo
+
+Imágenes compartidas con Los premios
+
+Los créditos de las miniaturas de personajes, artistas y discos se encuentran en /2026/awards/nominees/credits.txt.
+Pluribus · Apple TV · https://www.apple.com/tv-pr/originals/pluribus/episodes-images/
+Elphaba · Universal Pictures · https://www.impawards.com/2024/wicked_ver8.html
+Drop Dead · https://store.oliviarodrigo.com/collections/girlsoinlove/products/drop-dead-chewing-gum-7-vinyl
+Álbum de Olivia Rodrigo · https://www.relevantrecordcafe.co.uk/products/olivia-rodrigo-you-seem-pretty-sad-for-a-girl-so-in-love

@@ -11,15 +11,62 @@
 	.scene-page { padding-block: .9rem; }
 }
 
+/* El espacio compensado limita la barra a su propia escena. La siguiente
+   entra por abajo al desplazarse, sin cubrir el comienzo del capítulo. */
+.scene-nav-track {
+	margin-top: calc(-1px * var(--scene-overflow, 0));
+	pointer-events: none;
+}
+
+.scene-nav-track::before {
+	content: "";
+	display: block;
+	height: calc(1px * var(--scene-overflow, 0));
+}
+
 .scene-nav {
 	--accent: var(--scene-accent, var(--paper));
 	--action-ink: var(--scene-ink, var(--pitch-black));
+	--nav-inset: max(.65rem, env(safe-area-inset-bottom));
+	position: sticky;
+	bottom: var(--nav-inset);
+	z-index: 3;
+	pointer-events: auto;
 	display: grid;
 	grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
 	align-items: center;
 	border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
 	padding-top: clamp(.5rem, 1.75svh, 1.25rem);
 }
+
+.scene-nav::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0 calc(-1 * var(--gutter)) calc(-1 * var(--nav-inset));
+	background: var(--nav-paper, var(--pitch-black));
+	box-shadow: 0 -.45rem .75rem -.25rem var(--nav-paper, var(--pitch-black));
+	opacity: clamp(0, var(--scene-overflow, 0), 1);
+	pointer-events: none;
+}
+
+/* Dejar visibles los enlaces y controles al avanzar con el teclado. */
+.scene-page :is(a, button, summary):focus-visible {
+	scroll-margin-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
+.year-moment { --nav-paper: var(--paper); }
+.year-moment[data-memory="signing"] { --nav-paper: #0b352d; }
+.year-moment[data-memory="vinotinto"] { --nav-paper: #3e0719; }
+.the-awards { --nav-paper: var(--print-blue); }
+.archive-scene { --nav-paper: var(--pitch-green); }
+.archive-scene:nth-child(even) { --nav-paper: #102720; }
+#archive-cinema-moments { --nav-paper: #111916; }
+.impact-stage { --nav-paper: #060d1d; }
+.impact-scene:nth-child(odd) { --nav-paper: var(--paper); }
+#impact-friendship { --nav-paper: #061a19; }
+.coco-tribute { --nav-paper: #17110e; }
+.after-credits { --nav-paper: #100f12; }
 
 .scene-nav a {
 	display: inline-flex;
