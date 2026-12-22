@@ -12,4 +12,10 @@ export const editions = {
     route: "/2026",
     available: true,
   },
+
+  2027: {
+    title: "Albani All Stars 2027",
+    theme: "Brasil 2027 · Spider-Man",
+    available: false,
+  },
 };

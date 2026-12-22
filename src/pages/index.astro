@@ -15,11 +15,19 @@ import '../styles/barlow.css';
 		</div>
 
 		<section class="seasons" aria-label="Temporadas">
-			{Object.entries(editions).map(([year, edition]) => {
+			{Object.entries(editions).filter(([year]) => year !== '2025').map(([year, edition]) => {
 				const Cover = edition.available ? 'a' : 'article';
 				return (
 					<Cover class="edition-cover" href={edition.available ? edition.route : undefined}>
-						<span class="preview" data-year={year} aria-hidden="true">{edition.theme}</span>
+						<span class="preview" data-year={year} aria-hidden="true">
+							{year === '2027' ? (
+								<>
+									<span class="preview-clue" data-clue="brasil"></span>
+									<span class="preview-clue" data-clue="spider-verse"></span>
+									<span class="preview-coming">Próximamente</span>
+								</>
+							) : edition.theme}
+						</span>
 						<div class="edition-info">
 							<h2>Temporada {year}</h2>
 							<p>{edition.theme}</p>
@@ -30,7 +38,7 @@ import '../styles/barlow.css';
 									</svg>
 								</span>
 							) : (
-								<span class="edition-status">En preparación</span>
+								<span class="edition-status">Próximamente</span>
 							)}
 						</div>
 					</Cover>
@@ -110,19 +118,57 @@ import '../styles/barlow.css';
 		padding-inline: 6%;
 	}
 
-	.preview[data-year="2025"] {
-		background: #421c23;
-		color: #d8c6a5;
-		font: italic 8cqw/.98 Georgia, "Times New Roman", serif;
-		letter-spacing: -.04em;
-		text-align: center;
-	}
-
 	.preview[data-year="2026"] {
 		background: #090a0c;
 		color: #f6efdc;
 		font-size: 8.3cqw;
 		line-height: .81;
+	}
+
+	.preview[data-year="2027"] {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		background: #100f12 radial-gradient(#f6efdc24 1px, transparent 1.4px) center / 7px 7px;
+	}
+
+	.preview-clue {
+		position: absolute;
+		top: 7%;
+		width: 72%;
+		height: 70%;
+		border: .35rem solid #f1ede3;
+		box-sizing: border-box;
+		background-color: #f1ede3;
+		background-position: center;
+		background-size: cover;
+		box-shadow: 0 .4rem 1rem #0008;
+	}
+
+	.preview-clue[data-clue="brasil"] {
+		left: -12%;
+		background-image: url("/2026/credits/brasil.svg");
+		transform: rotate(-11deg);
+	}
+
+	.preview-clue[data-clue="spider-verse"] {
+		right: -12%;
+		background-image: url("/2026/credits/web.svg");
+		transform: rotate(10deg);
+	}
+
+	.preview-coming {
+		position: absolute;
+		z-index: 1;
+		inset: 38% 8% auto;
+		padding: .55em .2em;
+		background: #100f12;
+		color: #f1ede3;
+		font: 800 7cqw/.95 "Barlow Condensed", "Arial Narrow", sans-serif;
+		letter-spacing: -.025em;
+		text-align: center;
+		text-transform: uppercase;
+		transform: rotate(-4deg);
 	}
 
 	.edition-cover:focus-visible {

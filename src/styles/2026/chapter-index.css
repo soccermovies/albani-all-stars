@@ -103,45 +103,29 @@ html:has(#chapter-index[open]) {
 	color: #ff796d;
 }
 
-.skip-portraits:not(:focus) {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
-}
-
-.skip-portraits:focus {
-	display: inline-block;
-	margin-block: .5rem;
-	padding-block: .65rem;
-	color: inherit;
-}
-
-.end-credits :is(.after-credits, .coco-tribute) .scene-nav {
+.end-credits .after-credits .scene-nav {
 	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 	gap: .25rem;
 }
 
-.end-credits :is(.after-credits, .coco-tribute) .scene-nav a {
+.end-credits .after-credits .scene-nav a {
 	box-sizing: border-box;
 	max-width: 100%;
 }
 
 @media (max-width: 30rem) {
-	.end-credits :is(.after-credits, .coco-tribute) .scene-nav {
+	.end-credits .after-credits .scene-nav {
 		grid-template-columns: auto 1fr auto;
 	}
 
 	.end-credits .scene-nav .scene-folio { justify-self: center; }
 
-	.end-credits :is(.after-credits, .coco-tribute) .scene-nav a {
+	.end-credits .after-credits .scene-nav a {
 		font-size: clamp(.875rem, 4vw, 1.15rem);
 		gap: .25rem;
 		overflow-wrap: anywhere;
 	}
 
-	.end-credits :is(.after-credits, .coco-tribute) .scene-nav a svg { flex: none; width: .8em; }
-	.end-credits :is(.after-credits, .coco-tribute) .scene-nav [rel="next"] { padding-inline: .4em; }
+	.end-credits .after-credits .scene-nav a svg { flex: none; width: .8em; }
+	.end-credits .after-credits .scene-nav [rel="next"] { padding-inline: .4em; }
 }
